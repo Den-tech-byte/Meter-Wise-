@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartMeter NG - Settings</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a href="index.html" class="nav-logo">
+        <span class="bolt">⚡</span>
+        Smart<span>Meter</span>NG
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="usage.html">Daily Usage</a>
+        <a href="dashboard.html" class="btn-nav">Dashboard</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">🏠 Home</a>
+      <a href="services.html">⚙️ Services</a>
+      <a href="usage.html">📊 Daily Usage</a>
+      <a href="dashboard.html">📈 Dashboard</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="page-hero-content">
+        <span class="section-tag">🔧 Settings</span>
+        <h1>
+          Customize Your
+          <span class="accent-text">SmartMeterNG</span> Experience
+        </h1>
+        <p>
+          Configure your tariff, preferences, and profile information for
+          accurate calculations.
+        </p>
+      </div>
+    </section>
+
+    <section class="section settings-section">
+      <div class="settings-layout">
+        <!-- LEFT COLUMN -->
+        <div class="settings-col">
+          <!-- PROFILE CARD -->
+          <div class="settings-card profile-card-settings">
+            <div class="settings-card-header">
+              <span class="settings-icon">👤</span>
+              <h3>Profile Information</h3>
+            </div>
+            <div class="profile-avatar-section">
+              <div class="profile-avatar-large">👤</div>
+              <button class="btn btn-outline btn-sm">📷 Change Avatar</button>
+            </div>
+            <div class="settings-form">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input
+                  type="text"
+                  id="profileName"
+                  class="form-control"
+                  placeholder="Your full name"
+                  value="Demo User"
+                />
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input
+                  type="email"
+                  id="profileEmail"
+                  class="form-control"
+                  placeholder="your@email.com"
+                  value="demo@smartmeterng.com"
+                />
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input
+                  type="tel"
+                  id="profilePhone"
+                  class="form-control"
+                  placeholder="+234 XXX XXX XXXX"
+                  value="+234 800 000 0000"
+                />
+              </div>
+              <div class="form-group">
+                <label>State / Location</label>
+                <select id="profileState" class="form-control">
+                  <option>Lagos</option>
+                  <option>Abuja</option>
+                  <option>Kano</option>
+                  <option>Port Harcourt</option>
+                  <option>Ibadan</option>
+                  <option>Enugu</option>
+                  <option>Kaduna</option>
+                  <option>Benin City</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Meter ID</label>
+                <input
+                  type="text"
+                  id="profileMeter"
+                  class="form-control"
+                  placeholder="e.g. NG-04521"
+                  value="NG-04521"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- APPEARANCE CARD -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <span class="settings-icon">🎨</span>
+              <h3>Appearance</h3>
+            </div>
+            <div class="settings-form">
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">🌙 Dark Mode</div>
+                  <div class="setting-desc">
+                    Toggle between dark and light theme
+                  </div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="darkModeToggle" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">🔔 High Usage Alerts</div>
+                  <div class="setting-desc">
+                    Show warnings when usage spikes
+                  </div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="alertsToggle" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">📊 Animated Charts</div>
+                  <div class="setting-desc">Enable chart animations</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="animationsToggle" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">📱 Compact Mode</div>
+                  <div class="setting-desc">
+                    Denser layout for smaller screens
+                  </div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="compactToggle" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="settings-col">
+          <!-- TARIFF SETTINGS -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <span class="settings-icon">💰</span>
+              <h3>Tariff & Billing</h3>
+            </div>
+            <div class="settings-form">
+              <div class="form-group">
+                <label>Tariff Band</label>
+                <select id="tariffBand" class="form-control">
+                  <option value="209">
+                    Band A — ₦209/kWh (20+ hrs supply)
+                  </option>
+                  <option value="75" selected>
+                    Band B — ₦75/kWh (16-20 hrs supply)
+                  </option>
+                  <option value="68">
+                    Band C — ₦68/kWh (12-16 hrs supply)
+                  </option>
+                  <option value="58">Band D — ₦58/kWh (8-12 hrs supply)</option>
+                  <option value="40">
+                    Band E — ₦40/kWh (&lt;8 hrs supply)
+                  </option>
+                  <option value="custom">Custom Rate</option>
+                </select>
+              </div>
+
+              <div
+                class="form-group"
+                id="customRateGroup"
+                style="display: none"
+              >
+                <label>Custom Tariff Rate (per kWh)</label>
+                <input
+                  type="number"
+                  id="customTariffRate"
+                  class="form-control"
+                  placeholder="e.g. 75"
+                  value="75"
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Currency Symbol</label>
+                <select id="currencySelect" class="form-control">
+                  <option value="₦" selected>₦ — Nigerian Naira (NGN)</option>
+                  <option value="$">$ — US Dollar (USD)</option>
+                  <option value="€">€ — Euro (EUR)</option>
+                  <option value="£">£ — British Pound (GBP)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Monthly Budget (₦)</label>
+                <input
+                  type="number"
+                  id="monthlyBudget"
+                  class="form-control"
+                  placeholder="e.g. 5000"
+                  value="5000"
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Low Units Alert Threshold (kWh)</label>
+                <input
+                  type="number"
+                  id="lowUnitThreshold"
+                  class="form-control"
+                  placeholder="e.g. 10"
+                  value="10"
+                />
+              </div>
+
+              <div class="tariff-preview">
+                <div class="tariff-preview-title">Current Rate Preview</div>
+                <div class="tariff-preview-body">
+                  <div class="tariff-preview-row">
+                    <span>Rate per kWh</span>
+                    <span id="previewRate" class="accent-text">₦75.00</span>
+                  </div>
+                  <div class="tariff-preview-row">
+                    <span>1 kWh costs</span>
+                    <span id="previewKwh" class="accent-text">₦75.00</span>
+                  </div>
+                  <div class="tariff-preview-row">
+                    <span>AC (8hrs/day) monthly</span>
+                    <span id="previewAC" class="accent-text">₦27,000</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NOTIFICATIONS -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <span class="settings-icon">🔔</span>
+              <h3>Notification Preferences</h3>
+            </div>
+            <div class="settings-form">
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">⚡ Low Units Warning</div>
+                  <div class="setting-desc">
+                    Alert when units drop below threshold
+                  </div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="notifLowUnits" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">📈 High Usage Spike</div>
+                  <div class="setting-desc">
+                    Alert on unusual consumption spikes
+                  </div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="notifHighUsage" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">📅 Daily Summary</div>
+                  <div class="setting-desc">Receive daily usage summary</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="notifDaily" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">💰 Budget Exceeded</div>
+                  <div class="setting-desc">
+                    Alert when monthly budget is reached
+                  </div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="notifBudget" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- SAVE BUTTON -->
+          <div class="save-section">
+            <button class="btn btn-primary btn-full" id="saveSettingsBtn">
+              💾 Save All Settings
+            </button>
+            <button
+              class="btn btn-outline btn-full"
+              id="resetSettingsBtn"
+              style="
+                margin-top: 12px;
+                border-color: var(--danger);
+                color: var(--danger);
+              "
+            >
+              🔄 Reset to Defaults
+            </button>
+            <div class="save-status" id="saveStatus"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">⚡ Smart<span>Meter</span>NG</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="usage.html">Daily Usage</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+        <p class="footer-copy">
+          Built with ⚡ for Nigerian electricity consumers
+        </p>
+        <p class="footer-dev">
+          Developed by <strong>SmartMeterNG Team</strong> · Hackathon Prototype
+          2025
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

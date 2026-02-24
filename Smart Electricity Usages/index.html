@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartMeter NG - Understand Your Electricity</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#00b4ff" />
+    <meta
+      name="description"
+      content="Monitor and optimize your electricity usage with real-time insights and cost predictions for Nigerian prepaid meters."
+    />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a href="index.html" class="nav-logo">
+        <span class="bolt">⚡</span>
+        Smart<span>Meter</span>NG
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="services.html">Services</a>
+        <a href="usage.html">Daily Usage</a>
+        <a href="login.html" class="btn-nav">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">🏠 Home</a>
+      <a href="services.html">⚙️ Services</a>
+      <a href="usage.html">📊 Daily Usage</a>
+      <a href="login.html">🔐 Login</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-particles" id="heroParticles"></div>
+      <div class="hero-content">
+        <div class="hero-badge">⚡ Nigeria's Smart Prepaid Meter Simulator</div>
+        <h1>
+          Understand Your Electricity<br /><span class="accent-text"
+            >Before It Finishes</span
+          >
+        </h1>
+        <p>
+          Track, estimate, and optimize your prepaid electricity usage in
+          real-time. Know exactly when your units run out — before the lights go
+          off.
+        </p>
+        <div class="hero-cta">
+          <a href="login.html" class="btn btn-primary">⚡ Analyze My Meter</a>
+          <a href="services.html" class="btn btn-outline">🔍 Learn More</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-number" data-target="12000">0</div>
+            <div class="stat-label">Meters Simulated</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number" data-target="85">0</div>
+            <div class="stat-label">% Cost Savings</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number" data-target="36">0</div>
+            <div class="stat-label">States Covered</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number" data-target="4200">0</div>
+            <div class="stat-label">Active Users</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section features-section">
+      <div class="section-header">
+        <span class="section-tag">✨ Features</span>
+        <h2>
+          Everything You Need to <span class="accent-text">Stay Powered</span>
+        </h2>
+        <p>
+          Intelligent tools designed for Nigerian prepaid electricity consumers
+        </p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔌</div>
+          <h3>Appliance Detection Simulation</h3>
+          <p>
+            Simulate which appliances consume the most energy in your home and
+            identify power-hungry devices instantly.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Usage Dashboard</h3>
+          <p>
+            Visual real-time dashboard showing your daily, weekly, and monthly
+            electricity consumption patterns.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔮</div>
+          <h3>Recharge Predictor</h3>
+          <p>
+            Predict exactly when your meter units will run out based on your
+            usage patterns and get advance alerts.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h3>Smart Alerts</h3>
+          <p>
+            Get intelligent notifications when consumption spikes, units are
+            low, or high-usage appliances are detected.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">�</div>
+          <h3>Smart Usage Analytics</h3>
+          <p>
+            Get detailed analysis and recommendations for reducing consumption
+            and saving money on your electricity bills every month.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🇳🇬</div>
+          <h3>Nigerian Tariff Support</h3>
+          <p>
+            Built with NERC tariff bands in mind — supports Band A through E
+            tariff calculations in Naira.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section">
+      <div class="section">
+        <div class="section-header">
+          <span class="section-tag">🛠️ Process</span>
+          <h2>How It <span class="accent-text">Works</span></h2>
+          <p>Four simple steps to take full control of your electricity</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-icon">📝</div>
+            <h3>Enter Meter ID</h3>
+            <p>
+              Input your prepaid meter number to initialize your personalized
+              usage simulation environment.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-icon">🔍</div>
+            <h3>Analyze Appliances</h3>
+            <p>
+              Select and list all appliances in your home. The system calculates
+              their individual energy consumption.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-icon">📈</div>
+            <h3>View Dashboard</h3>
+            <p>
+              See your usage broken down into charts, tables, and detailed
+              analytics showing where your power goes.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-icon">💰</div>
+            <h3>Save & Optimize</h3>
+            <p>
+              Follow smart recommendations to reduce usage, extend your units,
+              and save money on recharges.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section class="section impact-section">
+      <div class="section-header">
+        <span class="section-tag">🌍 Impact</span>
+        <h2>Making a Real <span class="accent-text">Difference</span></h2>
+        <p>Helping Nigerian households take back control of their energy</p>
+      </div>
+      <div class="impact-grid">
+        <div class="impact-card">
+          <div class="impact-icon">💡</div>
+          <div class="impact-number">₦18,000</div>
+          <div class="impact-label">Average Annual Savings</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon">⚡</div>
+          <div class="impact-number">30%</div>
+          <div class="impact-label">Reduction in Waste</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon">📱</div>
+          <div class="impact-number">4,200+</div>
+          <div class="impact-label">Active Users</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon">🏙️</div>
+          <div class="impact-number">36</div>
+          <div class="impact-label">States Supported</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+      <div class="cta-content">
+        <h2>Ready to Stop Wasting Electricity?</h2>
+        <p>
+          Join thousands of Nigerians who track and optimize their prepaid meter
+          usage.
+        </p>
+        <a href="signup.html" class="btn btn-primary">⚡ Get Started Free</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">⚡ Smart<span>Meter</span>NG</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="usage.html">Daily Usage</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="login.html">Login</a>
+        </div>
+        <p class="footer-copy">
+          Built with ⚡ for Nigerian electricity consumers
+        </p>
+        <p class="footer-dev">
+          Developed by <strong>SmartMeterNG Team</strong> · Hackathon Prototype
+          2025
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

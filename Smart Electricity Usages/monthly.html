@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartMeter NG - Monthly Comparison</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body class="dashboard-body">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a href="index.html" class="nav-logo">
+        <span class="bolt">⚡</span>
+        Smart<span>Meter</span>NG
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="usage.html">Daily Usage</a>
+        <a href="dashboard.html" class="btn-nav">Dashboard</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">🏠 Home</a>
+      <a href="services.html">⚙️ Services</a>
+      <a href="usage.html">📊 Daily Usage</a>
+      <a href="dashboard.html">📈 Dashboard</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="page-hero-content">
+        <span class="section-tag">📊 Analysis</span>
+        <h1>Monthly <span class="accent-text">Comparison</span></h1>
+        <p>Track your consumption trends and identify savings opportunities</p>
+      </div>
+    </section>
+
+    <!-- COMPARISON SECTION -->
+    <section class="section">
+      <div class="comparison-container">
+        <div class="month-card">
+          <div class="month-header">
+            <span>📅 Current Month</span>
+            <span id="monthDiff" style="font-size: 1rem; color: var(--success)"
+              >↓ 15%</span
+            >
+          </div>
+          <div class="month-stat">
+            <span>Total Usage:</span>
+            <span class="month-stat-value" id="currentKwh">0 kWh</span>
+          </div>
+          <div class="month-stat">
+            <span>Estimated Cost:</span>
+            <span class="month-stat-value" id="currentCost">₦0</span>
+          </div>
+          <div class="month-stat">
+            <span>Days in Month:</span>
+            <span class="month-stat-value" id="currentDays">30</span>
+          </div>
+          <div class="month-stat">
+            <span>Average/Day:</span>
+            <span class="month-stat-value" id="currentAvg">0 kWh</span>
+          </div>
+        </div>
+
+        <div class="month-card">
+          <div class="month-header">
+            <span>📅 Previous Month</span>
+          </div>
+          <div class="month-stat">
+            <span>Total Usage:</span>
+            <span class="month-stat-value" id="prevKwh">0 kWh</span>
+          </div>
+          <div class="month-stat">
+            <span>Estimated Cost:</span>
+            <span class="month-stat-value" id="prevCost">₦0</span>
+          </div>
+          <div class="month-stat">
+            <span>Days in Month:</span>
+            <span class="month-stat-value" id="prevDays">30</span>
+          </div>
+          <div class="month-stat">
+            <span>Average/Day:</span>
+            <span class="month-stat-value" id="prevAvg">0 kWh</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPARISON CHART -->
+      <div class="comparison-chart">
+        <h3 style="margin-bottom: 24px">📈 Usage Trend (Last 6 Months)</h3>
+        <canvas id="trendChart"></canvas>
+      </div>
+
+      <!-- COST BREAKDOWN -->
+      <div
+        style="
+          padding: 24px;
+          background: var(--bg-card);
+          border-radius: var(--radius);
+          margin-top: 32px;
+        "
+      >
+        <h3 style="margin: 0 0 24px 0">💰 Cost Comparison</h3>
+        <canvas id="costChart"></canvas>
+      </div>
+
+      <!-- INSIGHTS -->
+      <div style="margin-top: 40px">
+        <div
+          style="
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            border-radius: 8px;
+            color: var(--text-primary);
+          "
+        >
+          <p style="margin: 0; font-size: 1.05rem">
+            <strong>💡 Insight:</strong> Your usage this month is
+            <strong id="insightText">15% lower</strong> than last month. Keep up
+            the great work!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">⚡ Smart<span>Meter</span>NG</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="usage.html">Daily Usage</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+        <p class="footer-copy">
+          Built with ⚡ for Nigerian electricity consumers
+        </p>
+        <p class="footer-dev">
+          Developed by <strong>SmartMeterNG Team</strong> · Hackathon Prototype
+          2025
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      // ============= MONTHLY COMPARISON DATA =============
+      const loadSettings = () => {
+        try {
+          const s = localStorage.getItem("smartmeter_settings");
+          if (s) {
+            const parsed = JSON.parse(s);
+            return {
+              tariff: parsed.tariff || 75,
+              currency: parsed.currency || "₦",
+            };
+          }
+        } catch (e) {}
+        return { tariff: 75, currency: "₦" };
+      };
+
+      const settings = loadSettings();
+      const tariff = settings.tariff;
+
+      // Sample data for demonstration
+      const currentMonthKwh = 245;
+      const prevMonthKwh = 290;
+      const currentMonthCost = currentMonthKwh * tariff;
+      const prevMonthCost = prevMonthKwh * tariff;
+
+      // Update stats
+      document.getElementById("currentKwh").textContent =
+        currentMonthKwh + " kWh";
+      document.getElementById("currentCost").textContent =
+        "₦" + currentMonthCost.toLocaleString("en-NG");
+      document.getElementById("prevKwh").textContent = prevMonthKwh + " kWh";
+      document.getElementById("prevCost").textContent =
+        "₦" + prevMonthCost.toLocaleString("en-NG");
+      document.getElementById("currentAvg").textContent =
+        (currentMonthKwh / 30).toFixed(1) + " kWh";
+      document.getElementById("prevAvg").textContent =
+        (prevMonthKwh / 30).toFixed(1) + " kWh";
+
+      // Calculate difference
+      const percentDiff = Math.round(
+        ((prevMonthKwh - currentMonthKwh) / prevMonthKwh) * 100,
+      );
+      const diffElement = document.getElementById("monthDiff");
+      if (percentDiff > 0) {
+        diffElement.textContent = "↓ " + percentDiff + "%";
+        diffElement.style.color = "var(--success)";
+        document.getElementById("insightText").textContent =
+          percentDiff + "% lower";
+      } else {
+        diffElement.textContent = "↑ " + Math.abs(percentDiff) + "%";
+        diffElement.style.color = "var(--danger)";
+        document.getElementById("insightText").textContent =
+          Math.abs(percentDiff) + "% higher";
+      }
+
+      // Trend Chart (Last 6 months)
+      const trendCtx = document.getElementById("trendChart").getContext("2d");
+      new Chart(trendCtx, {
+        type: "line",
+        data: {
+          labels: ["Sep", "Oct", "Nov", "Dec", "Jan", "Feb"],
+          datasets: [
+            {
+              label: "Monthly Usage (kWh)",
+              data: [310, 295, 320, 290, 245, 245],
+              borderColor: "#00b4ff",
+              backgroundColor: "rgba(0, 180, 255, 0.1)",
+              tension: 0.4,
+              fill: true,
+              pointBackgroundColor: "#00b4ff",
+              pointBorderColor: "#fff",
+              pointRadius: 6,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              labels: {
+                color: getComputedStyle(document.body).getPropertyValue(
+                  "--text-primary",
+                ),
+              },
+            },
+          },
+          scales: {
+            y: {
+              ticks: {
+                color: getComputedStyle(document.body).getPropertyValue(
+                  "--text-secondary",
+                ),
+              },
+              grid: {
+                color: "rgba(0, 180, 255, 0.1)",
+              },
+            },
+            x: {
+              ticks: {
+                color: getComputedStyle(document.body).getPropertyValue(
+                  "--text-secondary",
+                ),
+              },
+              grid: {
+                display: false,
+              },
+            },
+          },
+        },
+      });
+
+      // Cost Comparison Chart
+      const costCtx = document.getElementById("costChart").getContext("2d");
+      new Chart(costCtx, {
+        type: "bar",
+        data: {
+          labels: ["Sep", "Oct", "Nov", "Dec", "Jan", "Feb"],
+          datasets: [
+            {
+              label: "Monthly Cost (₦)",
+              data: [
+                310 * tariff,
+                295 * tariff,
+                320 * tariff,
+                290 * tariff,
+                245 * tariff,
+                245 * tariff,
+              ],
+              backgroundColor: [
+                "rgba(0, 180, 255, 0.3)",
+                "rgba(0, 180, 255, 0.4)",
+                "rgba(0, 180, 255, 0.5)",
+                "rgba(0, 180, 255, 0.4)",
+                "rgba(46, 213, 115, 0.5)",
+                "rgba(46, 213, 115, 0.5)",
+              ],
+              borderColor: [
+                "#00b4ff",
+                "#00b4ff",
+                "#00b4ff",
+                "#00b4ff",
+                "#2ed573",
+                "#2ed573",
+              ],
+              borderWidth: 2,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          indexAxis: "x",
+          plugins: {
+            legend: {
+              labels: {
+                color: getComputedStyle(document.body).getPropertyValue(
+                  "--text-primary",
+                ),
+              },
+            },
+          },
+          scales: {
+            y: {
+              ticks: {
+                color: getComputedStyle(document.body).getPropertyValue(
+                  "--text-secondary",
+                ),
+              },
+              grid: {
+                color: "rgba(0, 180, 255, 0.1)",
+              },
+            },
+            x: {
+              ticks: {
+                color: getComputedStyle(document.body).getPropertyValue(
+                  "--text-secondary",
+                ),
+              },
+              grid: {
+                display: false,
+              },
+            },
+          },
+        },
+      });
+
+      // Mobile menu
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (hamburger) {
+        hamburger.addEventListener("click", () => {
+          mobileMenu.classList.toggle("open");
+        });
+      }
+    </script>
+  </body>
+</html>

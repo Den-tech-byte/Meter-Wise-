@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartMeter NG - Usage Scheduler</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a href="index.html" class="nav-logo">
+        <span class="bolt">⚡</span>
+        Smart<span>Meter</span>NG
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="usage.html">Daily Usage</a>
+        <a href="dashboard.html" class="btn-nav">Dashboard</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">🏠 Home</a>
+      <a href="services.html">⚙️ Services</a>
+      <a href="usage.html">📊 Daily Usage</a>
+      <a href="dashboard.html">📈 Dashboard</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="page-hero-content">
+        <span class="section-tag">⏰ Schedule</span>
+        <h1>Usage <span class="accent-text">Scheduler</span></h1>
+        <p>Plan your appliance usage to minimize electricity costs</p>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <section class="section" style="max-width: 1200px; margin: 0 auto">
+      <!-- ADD SCHEDULE FORM -->
+      <div class="card" style="margin-bottom: 32px">
+        <h2 style="margin-top: 0">Schedule an Appliance</h2>
+        <form
+          id="scheduleForm"
+          style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px"
+        >
+          <div style="grid-column: 1 / -1">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600"
+              >Appliance</label
+            >
+            <select
+              id="applianceSelect"
+              style="
+                width: 100%;
+                padding: 12px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-sm);
+                background: var(--input-bg);
+                color: var(--text-primary);
+                font-size: 1rem;
+              "
+              required
+            >
+              <option value="">Select an appliance...</option>
+              <option value="AC">🌬️ Air Conditioner (3000W)</option>
+              <option value="Heater">🔥 Water Heater (4500W)</option>
+              <option value="Cooker">🍳 Electric Cooker (3500W)</option>
+              <option value="Microwave">📡 Microwave (1000W)</option>
+              <option value="Fridge">❄️ Refrigerator (150W)</option>
+              <option value="Washing">🛁 Washing Machine (2000W)</option>
+              <option value="Pump">💧 Water Pump (750W)</option>
+              <option value="TV">📺 Television (100W)</option>
+            </select>
+          </div>
+
+          <div>
+            <label style="display: block; margin-bottom: 8px; font-weight: 600"
+              >Start Time</label
+            >
+            <input
+              type="time"
+              id="startTime"
+              style="
+                width: 100%;
+                padding: 12px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-sm);
+                background: var(--input-bg);
+                color: var(--text-primary);
+              "
+              required
+            />
+          </div>
+
+          <div>
+            <label style="display: block; margin-bottom: 8px; font-weight: 600"
+              >Duration (hours)</label
+            >
+            <input
+              type="number"
+              id="duration"
+              min="0.5"
+              max="12"
+              step="0.5"
+              value="1"
+              style="
+                width: 100%;
+                padding: 12px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-sm);
+                background: var(--input-bg);
+                color: var(--text-primary);
+              "
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            style="grid-column: 1 / -1"
+          >
+            📅 Add to Schedule
+          </button>
+        </form>
+      </div>
+
+      <!-- DAILY TIMELINE -->
+      <div class="card">
+        <h2 style="margin-top: 0">Today's Schedule</h2>
+        <div
+          id="timeline"
+          style="
+            display: grid;
+            grid-template-columns: repeat(24, 1fr);
+            gap: 2px;
+            background: var(--border);
+            padding: 8px;
+            border-radius: var(--radius-sm);
+          "
+        >
+          <!-- Timeline hours will be generated here -->
+        </div>
+        <div
+          style="
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+          "
+        >
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0">
+            Total Daily Cost: <strong id="totalCost">₦0</strong>
+          </p>
+          <p
+            style="
+              font-size: 0.9rem;
+              color: var(--text-secondary);
+              margin: 4px 0 0 0;
+            "
+          >
+            Total Daily Usage: <strong id="totalUsage">0 kWh</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- SCHEDULED ITEMS -->
+      <div id="scheduledList" style="margin-top: 32px">
+        <!-- Scheduled items will be displayed here -->
+      </div>
+
+      <!-- OPTIMIZATION TIPS -->
+      <div
+        class="card"
+        style="
+          margin-top: 32px;
+          background: linear-gradient(
+            135deg,
+            var(--success-light),
+            transparent
+          );
+          border-left: 4px solid var(--success);
+        "
+      >
+        <h2 style="margin-top: 0">💡 Cost Optimization Tips</h2>
+        <ul
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+          "
+        >
+          <li style="display: flex; gap: 12px">
+            <span style="font-size: 1.5rem">🌞</span>
+            <div>
+              <strong>Use Solar Hours</strong>
+              <p
+                style="
+                  margin: 4px 0 0 0;
+                  font-size: 0.9rem;
+                  color: var(--text-secondary);
+                "
+              >
+                Schedule water heating for 11am-3pm for maximum solar benefit
+              </p>
+            </div>
+          </li>
+          <li style="display: flex; gap: 12px">
+            <span style="font-size: 1.5rem">🌙</span>
+            <div>
+              <strong>Off-Peak Hours</strong>
+              <p
+                style="
+                  margin: 4px 0 0 0;
+                  font-size: 0.9rem;
+                  color: var(--text-secondary);
+                "
+              >
+                Use heavy appliances after 9pm for better rates (where
+                applicable)
+              </p>
+            </div>
+          </li>
+          <li style="display: flex; gap: 12px">
+            <span style="font-size: 1.5rem">⏰</span>
+            <div>
+              <strong>Batch Cooking</strong>
+              <p
+                style="
+                  margin: 4px 0 0 0;
+                  font-size: 0.9rem;
+                  color: var(--text-secondary);
+                "
+              >
+                Cook for 2-3 days at once instead of daily heating
+              </p>
+            </div>
+          </li>
+          <li style="display: flex; gap: 12px">
+            <span style="font-size: 1.5rem">🎯</span>
+            <div>
+              <strong>Load Balancing</strong>
+              <p
+                style="
+                  margin: 4px 0 0 0;
+                  font-size: 0.9rem;
+                  color: var(--text-secondary);
+                "
+              >
+                Avoid running AC and heater simultaneously to reduce peak load
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">⚡ Smart<span>Meter</span>NG</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="usage.html">Daily Usage</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+        <p class="footer-copy">
+          Built with ⚡ for Nigerian electricity consumers
+        </p>
+        <p class="footer-dev">
+          Developed by <strong>SmartMeterNG Team</strong> · Hackathon Prototype
+          2025
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      // ============= USAGE SCHEDULER =============
+      const appliances = {
+        AC: { wattage: 3000, color: "#3498db" },
+        Heater: { wattage: 4500, color: "#e74c3c" },
+        Cooker: { wattage: 3500, color: "#f39c12" },
+        Microwave: { wattage: 1000, color: "#9b59b6" },
+        Fridge: { wattage: 150, color: "#2ecc71" },
+        Washing: { wattage: 2000, color: "#1abc9c" },
+        Pump: { wattage: 750, color: "#34495e" },
+        TV: { wattage: 100, color: "#95a5a6" },
+      };
+
+      let schedule = JSON.parse(localStorage.getItem("schedule")) || [];
+
+      function getTariffRate() {
+        const settings = JSON.parse(localStorage.getItem("settings")) || {};
+        const band = settings.tariffBand || "A";
+        const rates = {
+          A: 66.5,
+          B: 71.5,
+          C: 83.5,
+          D: 100.5,
+          E: 127.5,
+        };
+        return rates[band] || 66.5;
+      }
+
+      function renderTimeline() {
+        const timeline = document.getElementById("timeline");
+        timeline.innerHTML = "";
+
+        for (let hour = 0; hour < 24; hour++) {
+          const hourDiv = document.createElement("div");
+          hourDiv.style.cssText = `
+            aspect-ratio: 1;
+            background: var(--bg-secondary);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            position: relative;
+            overflow: hidden;
+          `;
+
+          const activeItems = schedule.filter(
+            (item) => item.startHour <= hour && hour < item.endHour,
+          );
+
+          if (activeItems.length > 0) {
+            const appliance = activeItems[0];
+            hourDiv.style.background = appliances[appliance.name].color;
+            hourDiv.style.color = "white";
+            hourDiv.style.fontWeight = "bold";
+          }
+
+          hourDiv.title = `${hour}:00 - ${activeItems.map((a) => a.name).join(", ") || "Free"}`;
+          hourDiv.textContent = hour;
+          timeline.appendChild(hourDiv);
+        }
+
+        updateTotalStats();
+      }
+
+      function updateTotalStats() {
+        const tariff = getTariffRate();
+        let totalWh = 0;
+
+        schedule.forEach((item) => {
+          const wattage = appliances[item.name].wattage;
+          totalWh += (wattage * item.duration) / 1000; // Convert Wh to kWh
+        });
+
+        const totalCost = (totalWh * tariff).toFixed(2);
+        document.getElementById("totalUsage").textContent =
+          totalWh.toFixed(2) + " kWh";
+        document.getElementById("totalCost").textContent = `₦${totalCost}`;
+      }
+
+      function renderScheduledList() {
+        const list = document.getElementById("scheduledList");
+        if (schedule.length === 0) {
+          list.innerHTML =
+            '<p style="text-align: center; color: var(--text-muted)">No schedules yet. Add one above!</p>';
+          return;
+        }
+
+        list.innerHTML = `
+          <h2>📋 Scheduled Items</h2>
+          <div style="display: grid; gap: 12px">
+            ${schedule
+              .sort((a, b) => a.startHour - b.startHour)
+              .map(
+                (item, idx) => `
+              <div style="
+                background: var(--bg-card);
+                padding: 16px;
+                border-radius: var(--radius-sm);
+                border-left: 4px solid ${appliances[item.name].color};
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              ">
+                <div>
+                  <div style="font-weight: 700; color: var(--text-primary)">${item.name}</div>
+                  <div style="color: var(--text-secondary); font-size: 0.9rem">
+                    ${String(item.startHour).padStart(2, "0")}:00 - ${String(item.endHour).padStart(2, "0")}:00 (${item.duration}h)
+                  </div>
+                  <div style="color: var(--text-muted); font-size: 0.85rem">
+                    ${((appliances[item.name].wattage * item.duration) / 1000).toFixed(2)} kWh · ₦${(((appliances[item.name].wattage * item.duration) / 1000) * getTariffRate()).toFixed(2)}
+                  </div>
+                </div>
+                <button onclick="removeSchedule(${idx})" style="
+                  background: none;
+                  border: none;
+                  color: var(--danger);
+                  cursor: pointer;
+                  font-size: 1.2rem;
+                  padding: 8px;
+                ">
+                  ✕
+                </button>
+              </div>
+            `,
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      function removeSchedule(idx) {
+        schedule.splice(idx, 1);
+        localStorage.setItem("schedule", JSON.stringify(schedule));
+        renderTimeline();
+        renderScheduledList();
+      }
+
+      document
+        .getElementById("scheduleForm")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const appliance = document.getElementById("applianceSelect").value;
+          const startTime = document.getElementById("startTime").value;
+          const duration = parseFloat(
+            document.getElementById("duration").value,
+          );
+
+          const [hours, minutes] = startTime.split(":").map(Number);
+          const startHour = hours;
+          const endHour = hours + Math.floor(duration);
+
+          schedule.push({
+            name: appliance,
+            startHour,
+            endHour: Math.min(endHour, 24),
+            duration,
+          });
+
+          localStorage.setItem("schedule", JSON.stringify(schedule));
+          document.getElementById("scheduleForm").reset();
+          renderTimeline();
+          renderScheduledList();
+        });
+
+      // Initial render
+      renderTimeline();
+      renderScheduledList();
+
+      // Mobile menu
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (hamburger) {
+        hamburger.addEventListener("click", () => {
+          mobileMenu.classList.toggle("open");
+        });
+      }
+    </script>
+  </body>
+</html>

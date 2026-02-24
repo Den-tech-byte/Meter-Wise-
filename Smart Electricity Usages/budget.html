@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartMeter NG - Budget Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a href="index.html" class="nav-logo">
+        <span class="bolt">⚡</span>
+        Smart<span>Meter</span>NG
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="usage.html">Daily Usage</a>
+        <a href="dashboard.html" class="btn-nav">Dashboard</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">🏠 Home</a>
+      <a href="services.html">⚙️ Services</a>
+      <a href="usage.html">📊 Daily Usage</a>
+      <a href="dashboard.html">📈 Dashboard</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="page-hero-content">
+        <span class="section-tag">📈 Finance</span>
+        <h1>Budget <span class="accent-text">Tracker</span></h1>
+        <p>Set and monitor your monthly electricity spending</p>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <section class="section" style="max-width: 1000px; margin: 0 auto">
+      <!-- SET BUDGET CARD -->
+      <div class="card" style="margin-bottom: 32px">
+        <h2 style="margin-top: 0">Set Your Monthly Budget</h2>
+        <form
+          id="budgetForm"
+          style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px"
+        >
+          <div>
+            <label style="display: block; margin-bottom: 8px; font-weight: 600"
+              >Budget Amount (₦)</label
+            >
+            <input
+              type="number"
+              id="budgetAmount"
+              min="500"
+              max="100000"
+              value="5000"
+              style="
+                width: 100%;
+                padding: 12px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-sm);
+                background: var(--input-bg);
+                color: var(--text-primary);
+                font-size: 1rem;
+              "
+            />
+          </div>
+          <div>
+            <label style="display: block; margin-bottom: 8px; font-weight: 600"
+              >Budget Name</label
+            >
+            <input
+              type="text"
+              id="budgetName"
+              placeholder="e.g. Monthly Household"
+              value="Monthly Household"
+              style="
+                width: 100%;
+                padding: 12px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-sm);
+                background: var(--input-bg);
+                color: var(--text-primary);
+                font-size: 1rem;
+              "
+            />
+          </div>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            style="grid-column: 1 / -1"
+          >
+            💰 Create Budget
+          </button>
+        </form>
+      </div>
+
+      <!-- BUDGET OVERVIEW -->
+      <div class="card" style="margin-bottom: 32px">
+        <h2 style="margin-top: 0">💡 Current Month Overview</h2>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+          "
+        >
+          <div>
+            <p
+              style="
+                color: var(--text-secondary);
+                margin: 0 0 12px 0;
+                font-size: 0.9rem;
+              "
+            >
+              Budget Limit
+            </p>
+            <div
+              style="font-size: 2.2rem; font-weight: 700; color: var(--accent)"
+            >
+              ₦<span id="budgetDisplay">5000</span>
+            </div>
+          </div>
+          <div>
+            <p
+              style="
+                color: var(--text-secondary);
+                margin: 0 0 12px 0;
+                font-size: 0.9rem;
+              "
+            >
+              Amount Spent
+            </p>
+            <div style="font-size: 2.2rem; font-weight: 700; color: #ff4757">
+              ₦<span id="spentAmount">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div style="margin-bottom: 20px">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 8px;
+            "
+          >
+            <span style="font-weight: 600">Spending Progress</span>
+            <span id="percentUsed" style="color: var(--text-secondary)"
+              >0%</span
+            >
+          </div>
+          <div
+            style="
+              width: 100%;
+              height: 16px;
+              background: var(--bg-secondary);
+              border-radius: 8px;
+              overflow: hidden;
+            "
+          >
+            <div
+              id="budgetBar"
+              style="
+                height: 100%;
+                width: 0%;
+                background: linear-gradient(90deg, #2ecc71, #27ae60);
+                transition: width 0.3s ease;
+                border-radius: 8px;
+              "
+            ></div>
+          </div>
+        </div>
+
+        <!-- STATUS MESSAGE -->
+        <div
+          id="budgetStatus"
+          style="
+            padding: 12px;
+            background: rgba(46, 204, 113, 0.1);
+            border-left: 4px solid #2ecc71;
+            border-radius: var(--radius-sm);
+            color: #27ae60;
+          "
+        >
+          ✅ You're within your budget
+        </div>
+      </div>
+
+      <!-- DAILY BREAKDOWN -->
+      <div class="card" style="margin-bottom: 32px">
+        <h2 style="margin-top: 0">📅 Daily Breakdown</h2>
+        <div style="max-height: 400px; overflow-y: auto">
+          <div id="dailyList" style="display: grid; gap: 12px">
+            <!-- Daily costs will be populated here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- CHART -->
+      <div class="card" style="margin-bottom: 32px">
+        <h2 style="margin-top: 0">📊 This Month's Spending Trend</h2>
+        <div style="position: relative; height: 300px">
+          <canvas id="budgetChart"></canvas>
+        </div>
+      </div>
+
+      <!-- TIPS -->
+      <div
+        class="card"
+        style="
+          background: linear-gradient(135deg, var(--accent-light), transparent);
+          border-left: 4px solid var(--accent);
+        "
+      >
+        <h2 style="margin-top: 0">💡 Ways to Save Money</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+          <div style="display: flex; gap: 12px">
+            <span style="font-size: 1.5rem">🌞</span>
+            <div>
+              <strong>Use Natural Light</strong>
+              <p
+                style="
+                  margin: 4px 0 0 0;
+                  font-size: 0.9rem;
+                  color: var(--text-secondary);
+                "
+              >
+                Turn off lights during daytime to save on LED costs
+              </p>
+            </div>
+          </div>
+          <div style="display: flex; gap: 12px">
+            <span style="font-size: 1.5rem">❄️</span>
+            <div>
+              <strong>AC Temperature</strong>
+              <p
+                style="
+                  margin: 4px 0 0 0;
+                  font-size: 0.9rem;
+                  color: var(--text-secondary);
+                "
+              >
+                Set to 24-25°C instead of 20°C to reduce usage by 15%
+              </p>
+            </div>
+          </div>
+          <div style="display: flex; gap: 12px">
+            <span style="font-size: 1.5rem">💨</span>
+            <div>
+              <strong>Use Fans</strong>
+              <p
+                style="
+                  margin: 4px 0 0 0;
+                  font-size: 0.9rem;
+                  color: var(--text-secondary);
+                "
+              >
+                Ceiling fans (75W) use 20x less energy than ACs (3000W)
+              </p>
+            </div>
+          </div>
+          <div style="display: flex; gap: 12px">
+            <span style="font-size: 1.5rem">⏰</span>
+            <div>
+              <strong>Schedule Usage</strong>
+              <p
+                style="
+                  margin: 4px 0 0 0;
+                  font-size: 0.9rem;
+                  color: var(--text-secondary);
+                "
+              >
+                Use heavy appliances during off-peak hours (if available)
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">⚡ Smart<span>Meter</span>NG</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="usage.html">Daily Usage</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+        <p class="footer-copy">
+          Built with ⚡ for Nigerian electricity consumers
+        </p>
+        <p class="footer-dev">
+          Developed by <strong>SmartMeterNG Team</strong> · Hackathon Prototype
+          2025
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      // ============= BUDGET TRACKER =============
+      const DAILY_COSTS = [
+        { day: 1, cost: 120, usage: 18.5 },
+        { day: 2, cost: 145, usage: 22.3 },
+        { day: 3, cost: 95, usage: 14.6 },
+        { day: 4, cost: 175, usage: 26.8 },
+        { day: 5, cost: 138, usage: 21.2 },
+        { day: 6, cost: 205, usage: 31.5 },
+        { day: 7, cost: 112, usage: 17.2 },
+        { day: 8, cost: 165, usage: 25.4 },
+        { day: 9, cost: 198, usage: 30.5 },
+        { day: 10, cost: 142, usage: 21.8 },
+      ];
+
+      let budgetLimit = JSON.parse(localStorage.getItem("budgetLimit")) || 5000;
+
+      function getTotalSpent() {
+        return DAILY_COSTS.reduce((sum, d) => sum + d.cost, 0);
+      }
+
+      function renderBudgetOverview() {
+        const spent = getTotalSpent();
+        const percentage = Math.min(100, (spent / budgetLimit) * 100);
+
+        document.getElementById("budgetDisplay").textContent =
+          budgetLimit.toLocaleString();
+        document.getElementById("spentAmount").textContent =
+          spent.toLocaleString();
+        document.getElementById("percentUsed").textContent =
+          percentage.toFixed(0) + "%";
+
+        const bar = document.getElementById("budgetBar");
+        bar.style.width = percentage + "%";
+
+        // Update color based on spending
+        if (percentage >= 90) {
+          bar.style.background = "linear-gradient(90deg, #ff4757, #ff3838)";
+          document.getElementById("budgetStatus").innerHTML =
+            "⚠️ Warning: You've used 90% of your budget";
+          document.getElementById("budgetStatus").style.background =
+            "rgba(255, 71, 87, 0.1)";
+          document.getElementById("budgetStatus").style.borderColor = "#ff4757";
+          document.getElementById("budgetStatus").style.color = "#ff3838";
+        } else if (percentage >= 70) {
+          bar.style.background = "linear-gradient(90deg, #ffa502, #ff8c00)";
+          document.getElementById("budgetStatus").innerHTML =
+            "⏳ Caution: You've used 70% of your budget";
+          document.getElementById("budgetStatus").style.background =
+            "rgba(255, 165, 2, 0.1)";
+          document.getElementById("budgetStatus").style.borderColor = "#ffa502";
+          document.getElementById("budgetStatus").style.color = "#ff8c00";
+        } else {
+          bar.style.background = "linear-gradient(90deg, #2ecc71, #27ae60)";
+          document.getElementById("budgetStatus").innerHTML =
+            "✅ You're within your budget";
+          document.getElementById("budgetStatus").style.background =
+            "rgba(46, 204, 113, 0.1)";
+          document.getElementById("budgetStatus").style.borderColor = "#2ecc71";
+          document.getElementById("budgetStatus").style.color = "#27ae60";
+        }
+      }
+
+      function renderDailyList() {
+        const list = document.getElementById("dailyList");
+        list.innerHTML = DAILY_COSTS.map(
+          (day) => `
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg-secondary); border-radius: var(--radius-sm)">
+            <div>
+              <div style="font-weight: 600">Day ${day.day}</div>
+              <div style="color: var(--text-secondary); font-size: 0.9rem">${day.usage} kWh used</div>
+            </div>
+            <div style="font-weight: 700; color: var(--accent)">₦${day.cost}</div>
+          </div>
+        `,
+        ).join("");
+      }
+
+      function renderChart() {
+        const ctx = document.getElementById("budgetChart");
+        if (!ctx) return;
+
+        const labels = DAILY_COSTS.map((d) => `Day ${d.day}`);
+        const data = DAILY_COSTS.map((d) => d.cost);
+        const cumulativeCosts = data.reduce((acc, cost, idx) => {
+          acc.push((acc[idx - 1] || 0) + cost);
+          return acc;
+        }, []);
+
+        if (window._budgetChart) window._budgetChart.destroy();
+
+        window._budgetChart = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "Cumulative Spending",
+                data: cumulativeCosts,
+                borderColor: "#00b4ff",
+                backgroundColor: "rgba(0, 180, 255, 0.05)",
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: "#00b4ff",
+                pointBorderColor: "white",
+                pointBorderWidth: 2,
+                pointRadius: 4,
+              },
+              {
+                label: "Budget Limit",
+                data: Array(labels.length).fill(budgetLimit),
+                borderColor: "#ff4757",
+                borderWidth: 2,
+                borderDash: [5, 5],
+                fill: false,
+                pointRadius: 0,
+                tension: 0,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                labels: {
+                  color: "var(--text-secondary)",
+                  usePointStyle: true,
+                  padding: 16,
+                },
+              },
+            },
+            scales: {
+              y: {
+                ticks: { color: "var(--text-secondary)" },
+                grid: { color: "rgba(255, 255, 255, 0.05)" },
+              },
+              x: {
+                ticks: { color: "var(--text-secondary)" },
+                grid: { color: "rgba(255, 255, 255, 0.05)" },
+              },
+            },
+          },
+        });
+      }
+
+      document.getElementById("budgetForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        budgetLimit = parseFloat(document.getElementById("budgetAmount").value);
+        localStorage.setItem("budgetLimit", budgetLimit);
+        renderBudgetOverview();
+        renderChart();
+        alert("✅ Budget updated to ₦" + budgetLimit.toLocaleString());
+      });
+
+      // Initial renders
+      renderBudgetOverview();
+      renderDailyList();
+      renderChart();
+
+      // Mobile menu
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (hamburger) {
+        hamburger.addEventListener("click", () => {
+          mobileMenu.classList.toggle("open");
+        });
+      }
+    </script>
+  </body>
+</html>

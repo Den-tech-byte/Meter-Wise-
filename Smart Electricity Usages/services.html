@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartMeter NG - Services</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a href="index.html" class="nav-logo">
+        <span class="bolt">⚡</span>
+        Smart<span>Meter</span>NG
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="usage.html">Daily Usage</a>
+        <a href="dashboard.html" class="btn-nav">Dashboard</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">🏠 Home</a>
+      <a href="services.html">⚙️ Services</a>
+      <a href="usage.html">📊 Daily Usage</a>
+      <a href="dashboard.html">📈 Dashboard</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="page-hero-content">
+        <span class="section-tag">⚙️ Our Services</span>
+        <h1>
+          Powerful Tools for
+          <span class="accent-text">Smart Energy</span> Management
+        </h1>
+        <p>
+          Everything you need to understand, track, and optimize your prepaid
+          electricity usage in Nigeria.
+        </p>
+      </div>
+    </section>
+
+    <!-- MAIN SERVICES -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">🌟 Core Services</span>
+        <h2>What <span class="accent-text">SmartMeterNG</span> Offers</h2>
+        <p>Built specifically for Nigerian prepaid meter users</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon-wrap">
+            <div class="service-icon">📊</div>
+          </div>
+          <div class="service-body">
+            <h3>Usage Estimation</h3>
+            <p>
+              Enter your appliances and daily usage hours. Our engine calculates
+              your exact kWh consumption per day, week, and month using the
+              standard formula:
+            </p>
+            <div class="formula-box">kWh = (Watts × Hours × Qty) ÷ 1000</div>
+            <ul class="service-features">
+              <li>✅ Per-appliance breakdown</li>
+              <li>✅ Daily, weekly, monthly totals</li>
+              <li>✅ Naira cost estimation</li>
+              <li>✅ Visual consumption charts</li>
+            </ul>
+            <a href="usage.html" class="btn btn-primary btn-sm">Try It Now →</a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon-wrap">
+            <div class="service-icon">🔮</div>
+          </div>
+          <div class="service-body">
+            <h3>Recharge Duration Prediction</h3>
+            <p>
+              Know exactly how long your current recharge will last based on
+              your usage history and patterns — no more surprise blackouts.
+            </p>
+            <ul class="service-features">
+              <li>✅ Usage pattern analysis</li>
+              <li>✅ Days until depletion forecast</li>
+              <li>✅ Low-unit early warnings</li>
+              <li>✅ Smart recharge scheduling</li>
+            </ul>
+            <a href="dashboard.html" class="btn btn-primary btn-sm"
+              >View Predictor →</a
+            >
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon-wrap">
+            <div class="service-icon">💡</div>
+          </div>
+          <div class="service-body">
+            <h3>Usage Analytics & Insights</h3>
+            <p>
+              Advanced analytics that identify your highest energy consumers and
+              provide actionable recommendations to reduce your electricity
+              costs.
+            </p>
+            <div class="insight-preview">
+              <div class="insight-preview-msg">
+                💡 "Your AC consumes 60% of your energy. Reducing usage by 2
+                hours saves <strong>₦1,200 weekly</strong>."
+              </div>
+            </div>
+            <ul class="service-features">
+              <li>✅ Appliance-level insights</li>
+              <li>✅ Cost-saving suggestions</li>
+              <li>✅ High-usage alerts</li>
+              <li>✅ Weekly reports</li>
+            </ul>
+            <a href="dashboard.html" class="btn btn-primary btn-sm"
+              >See Insights →</a
+            >
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon-wrap">
+            <div class="service-icon">⚙️</div>
+          </div>
+          <div class="service-body">
+            <h3>Unit Converter Tool</h3>
+            <p>
+              Convert between different power units commonly used in electrical
+              calculations. Supports Watts, Kilowatts, Horsepower, and more.
+            </p>
+            <div class="formula-box">1 HP = 746 Watts | 1 kW = 1000 Watts</div>
+            <ul class="service-features">
+              <li>✅ Watts ↔ Horsepower conversion</li>
+              <li>✅ kW ↔ Watts conversion</li>
+              <li>✅ BTU/hr conversions</li>
+              <li>✅ Instant calculation</li>
+            </ul>
+            <a href="converter.html" class="btn btn-primary btn-sm"
+              >Open Converter →</a
+            >
+          </div>
+        </div>
+
+        <div class="service-card service-card-future">
+          <div class="service-icon-wrap">
+            <div class="service-icon">🌐</div>
+          </div>
+          <div class="service-body">
+            <h3>Future: Smart Meter Integration</h3>
+            <p>
+              Coming soon — direct integration with IBEDC, EKEDC, AEDC, and
+              other DisCos for live meter data reading and automated tracking.
+            </p>
+            <div class="coming-soon-badge">🚀 Coming Soon</div>
+            <ul class="service-features">
+              <li>🔜 Live meter data sync</li>
+              <li>🔜 DisCo API integration</li>
+              <li>🔜 Automated recharge alerts</li>
+              <li>🔜 Multi-meter management</li>
+            </ul>
+            <button class="btn btn-outline btn-sm" disabled>Notify Me</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARIFF BANDS -->
+    <section class="tariff-section">
+      <div class="section">
+        <div class="section-header">
+          <span class="section-tag">💰 Pricing Info</span>
+          <h2>Nigeria NERC <span class="accent-text">Tariff Bands</span></h2>
+          <p>SmartMeterNG supports all residential tariff bands</p>
+        </div>
+        <div class="tariff-grid">
+          <div class="tariff-card band-a">
+            <div class="band-label">Band A</div>
+            <div class="band-hours">20+ hrs/day</div>
+            <div class="band-rate">₦209/kWh</div>
+            <div class="band-desc">Highest supply hours, premium rate</div>
+          </div>
+          <div class="tariff-card band-b">
+            <div class="band-label">Band B</div>
+            <div class="band-hours">16–20 hrs/day</div>
+            <div class="band-rate">₦75/kWh</div>
+            <div class="band-desc">High reliability supply</div>
+          </div>
+          <div class="tariff-card band-c">
+            <div class="band-label">Band C</div>
+            <div class="band-hours">12–16 hrs/day</div>
+            <div class="band-rate">₦68/kWh</div>
+            <div class="band-desc">Average supply hours</div>
+          </div>
+          <div class="tariff-card band-d">
+            <div class="band-label">Band D</div>
+            <div class="band-hours">8–12 hrs/day</div>
+            <div class="band-rate">₦58/kWh</div>
+            <div class="band-desc">Intermittent supply</div>
+          </div>
+          <div class="tariff-card band-e">
+            <div class="band-label">Band E</div>
+            <div class="band-hours">&lt; 8 hrs/day</div>
+            <div class="band-rate">₦40/kWh</div>
+            <div class="band-desc">Lowest supply hours</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ELECTRICAL CALCULATIONS GUIDE -->
+    <section class="section calculations-guide">
+      <div class="section-header">
+        <span class="section-tag">⚡ Education</span>
+        <h2>
+          Understanding <span class="accent-text">Electrical</span> Calculations
+        </h2>
+        <p>Master the formulas behind power consumption for prepaid meters</p>
+      </div>
+
+      <!-- MAIN FORMULAS -->
+      <div class="calculations-grid">
+        <div class="calc-card">
+          <div class="calc-header">
+            <h3>⚡ Power (Watts)</h3>
+            <span class="calc-category">Basic Formula</span>
+          </div>
+          <div class="calc-body">
+            <p class="calc-formula">P = V × I</p>
+            <p class="calc-desc">Where:</p>
+            <ul class="calc-vars">
+              <li><strong>P</strong> = Power in Watts (W)</li>
+              <li>
+                <strong>V</strong> = Voltage in Volts (typically 230V in
+                Nigeria)
+              </li>
+              <li><strong>I</strong> = Current in Amperes (A)</li>
+            </ul>
+            <div class="calc-example">
+              <p>
+                <strong>Example:</strong> A bulb on 230V with 0.5A = 230 × 0.5 =
+                <strong>115W</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <div class="calc-header">
+            <h3>🔋 Current (Amperes)</h3>
+            <span class="calc-category">From Power</span>
+          </div>
+          <div class="calc-body">
+            <p class="calc-formula">I = P ÷ V</p>
+            <p class="calc-desc">Calculate current from power rating:</p>
+            <ul class="calc-vars">
+              <li><strong>I</strong> = Current in Amperes (A)</li>
+              <li><strong>P</strong> = Power in Watts (W)</li>
+              <li><strong>V</strong> = Voltage in Volts (230V)</li>
+            </ul>
+            <div class="calc-example">
+              <p>
+                <strong>Example:</strong> A 1500W AC on 230V = 1500 ÷ 230 =
+                <strong>6.5A</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <div class="calc-header">
+            <h3>⏱️ Energy (kWh)</h3>
+            <span class="calc-category">Daily/Monthly Usage</span>
+          </div>
+          <div class="calc-body">
+            <p class="calc-formula">kWh = (P × H) ÷ 1000</p>
+            <p class="calc-desc">Where:</p>
+            <ul class="calc-vars">
+              <li><strong>P</strong> = Power in Watts (W)</li>
+              <li><strong>H</strong> = Hours of operation</li>
+              <li><strong>1000</strong> = Conversion to kilowatt-hours</li>
+            </ul>
+            <div class="calc-example">
+              <p>
+                <strong>Example:</strong> 1500W AC running 3hrs = (1500 × 3) ÷
+                1000 = <strong>4.5 kWh</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <div class="calc-header">
+            <h3>💰 Cost Calculation</h3>
+            <span class="calc-category">Naira Estimation</span>
+          </div>
+          <div class="calc-body">
+            <p class="calc-formula">Cost = kWh × Tariff Rate</p>
+            <p class="calc-desc">Prepaid meter cost depends on:</p>
+            <ul class="calc-vars">
+              <li><strong>kWh</strong> = Total energy consumed</li>
+              <li><strong>Tariff Rate</strong> = ₦40–₦209 per kWh (by band)</li>
+              <li><strong>Band</strong> = Based on avg supply hours</li>
+            </ul>
+            <div class="calc-example">
+              <p>
+                <strong>Example:</strong> 100 kWh at Band B (₦75/kWh) = 100 × 75
+                = <strong>₦7,500</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <div class="calc-header">
+            <h3>🔄 Watts to Horsepower</h3>
+            <span class="calc-category">Unit Conversion</span>
+          </div>
+          <div class="calc-body">
+            <p class="calc-formula">HP = W ÷ 746</p>
+            <p class="calc-desc">Convert power units:</p>
+            <ul class="calc-vars">
+              <li><strong>1 HP</strong> = 746 Watts</li>
+              <li><strong>1 kW</strong> = 1000 Watts</li>
+              <li><strong>1 W</strong> = 0.001 kW</li>
+            </ul>
+            <div class="calc-example">
+              <p>
+                <strong>Example:</strong> 7.46 kW motor = 7460W ÷ 746 =
+                <strong>10 HP</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <div class="calc-header">
+            <h3>📊 Resistance</h3>
+            <span class="calc-category">Ohm's Law</span>
+          </div>
+          <div class="calc-body">
+            <p class="calc-formula">R = V ÷ I</p>
+            <p class="calc-desc">Calculate electrical resistance:</p>
+            <ul class="calc-vars">
+              <li><strong>R</strong> = Resistance in Ohms (Ω)</li>
+              <li><strong>V</strong> = Voltage in Volts</li>
+              <li><strong>I</strong> = Current in Amperes</li>
+            </ul>
+            <div class="calc-example">
+              <p>
+                <strong>Example:</strong> 230V supply with 10A current = 230 ÷
+                10 = <strong>23Ω</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK REFERENCE -->
+      <div class="quick-reference">
+        <h3>⚡ Quick Reference for Common Appliances</h3>
+        <div class="reference-table">
+          <div class="ref-row ref-header">
+            <div class="ref-col">Appliance</div>
+            <div class="ref-col">Power (W)</div>
+            <div class="ref-col">Typical Current (A)</div>
+            <div class="ref-col">Daily 8hrs Cost (₦)</div>
+          </div>
+          <div class="ref-row">
+            <div class="ref-col">LED Bulb</div>
+            <div class="ref-col">20W</div>
+            <div class="ref-col">0.09A</div>
+            <div class="ref-col">₦12</div>
+          </div>
+          <div class="ref-row">
+            <div class="ref-col">Ceiling Fan</div>
+            <div class="ref-col">75W</div>
+            <div class="ref-col">0.33A</div>
+            <div class="ref-col">₦45</div>
+          </div>
+          <div class="ref-row">
+            <div class="ref-col">Refrigerator</div>
+            <div class="ref-col">150W</div>
+            <div class="ref-col">0.65A</div>
+            <div class="ref-col">₦90</div>
+          </div>
+          <div class="ref-row">
+            <div class="ref-col">Television</div>
+            <div class="ref-col">100W</div>
+            <div class="ref-col">0.43A</div>
+            <div class="ref-col">₦60</div>
+          </div>
+          <div class="ref-row">
+            <div class="ref-col">Microwave</div>
+            <div class="ref-col">1200W</div>
+            <div class="ref-col">5.22A</div>
+            <div class="ref-col">₦720</div>
+          </div>
+          <div class="ref-row">
+            <div class="ref-col">Electric Iron</div>
+            <div class="ref-col">1000W</div>
+            <div class="ref-col">4.35A</div>
+            <div class="ref-col">₦600</div>
+          </div>
+          <div class="ref-row">
+            <div class="ref-col">Water Heater</div>
+            <div class="ref-col">3000W</div>
+            <div class="ref-col">13.04A</div>
+            <div class="ref-col">₦1,800</div>
+          </div>
+          <div class="ref-row">
+            <div class="ref-col">Air Conditioner (1.5 HP)</div>
+            <div class="ref-col">1500W</div>
+            <div class="ref-col">6.52A</div>
+            <div class="ref-col">₦900</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PREPAID METER SPECIFICS -->
+      <div class="prepaid-info-section">
+        <h3>🔌 Prepaid Meter Specifics for Nigeria</h3>
+        <div class="info-cards">
+          <div class="info-card">
+            <h4>🔋 Standard Voltage</h4>
+            <p>
+              Nigerian prepaid meters operate on
+              <strong>230V single-phase</strong> supply (residential).
+              Commercial areas may use 3-phase systems.
+            </p>
+          </div>
+          <div class="info-card">
+            <h4>⚡ Standard Current</h4>
+            <p>
+              Most residential meters are rated for
+              <strong>20A, 40A, or 60A</strong> maximum current. Exceeding this
+              will cause the meter to trip.
+            </p>
+          </div>
+          <div class="info-card">
+            <h4>📊 Unit System</h4>
+            <p>
+              Prepaid meters measure consumption in
+              <strong>kWh (kilowatt-hours)</strong>. 1 kWh = 1 unit. Tariffs
+              range from ₦40–₦209 per unit depending on your band.
+            </p>
+          </div>
+          <div class="info-card">
+            <h4>💾 Meter Technology</h4>
+            <p>
+              Most Nigerian prepaid meters are
+              <strong>DLMS-compliant digital meters</strong> that store credit
+              as tokens. Each token represents a specific amount of energy.
+            </p>
+          </div>
+          <div class="info-card">
+            <h4>⚠️ Safety Limits</h4>
+            <p>
+              Total simultaneous appliance power should not exceed your meter's
+              rating. Example: 40A meter = 40A × 230V =
+              <strong>9,200W max</strong>.
+            </p>
+          </div>
+          <div class="info-card">
+            <h4>📱 Smart Recommendations</h4>
+            <p>
+              Use SmartMeterNG to track consumption and plan your usage. Avoid
+              running 1500W+ appliances simultaneously to prevent tripping.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT COMPARES -->
+    <section class="section compare-section">
+      <div class="section-header">
+        <span class="section-tag">⚖️ Comparison</span>
+        <h2>Without vs With <span class="accent-text">SmartMeterNG</span></h2>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-card compare-without">
+          <h3>❌ Without SmartMeterNG</h3>
+          <ul>
+            <li>Surprised when units run out</li>
+            <li>No idea which appliance wastes power</li>
+            <li>Overpaying on unnecessary consumption</li>
+            <li>No visibility into usage patterns</li>
+            <li>Reactive — recharge only after blackout</li>
+          </ul>
+        </div>
+        <div class="compare-card compare-with">
+          <h3>✅ With SmartMeterNG</h3>
+          <ul>
+            <li>Know days in advance before units finish</li>
+            <li>Pinpoint exact energy hogs in your home</li>
+            <li>Save up to ₦18,000 annually</li>
+            <li>Full visual breakdown of consumption</li>
+            <li>Proactive — always stay powered</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-banner">
+      <div class="cta-content">
+        <h2>Start Optimizing Your Electricity Today</h2>
+        <p>Free. No hardware required. Works with any prepaid meter.</p>
+        <a href="login.html" class="btn btn-primary">⚡ Get Started Free</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">⚡ Smart<span>Meter</span>NG</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="usage.html">Daily Usage</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+        <p class="footer-copy">
+          Built with ⚡ for Nigerian electricity consumers
+        </p>
+        <p class="footer-dev">
+          Developed by <strong>SmartMeterNG Team</strong> · Hackathon Prototype
+          2025
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

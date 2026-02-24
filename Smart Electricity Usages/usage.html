@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartMeter NG - Daily Usage Estimator</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a href="index.html" class="nav-logo">
+        <span class="bolt">⚡</span>
+        Smart<span>Meter</span>NG
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="usage.html" class="active">Daily Usage</a>
+        <a href="dashboard.html" class="btn-nav">Dashboard</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">🏠 Home</a>
+      <a href="services.html">⚙️ Services</a>
+      <a href="usage.html">📊 Daily Usage</a>
+      <a href="dashboard.html">📈 Dashboard</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="page-hero-content">
+        <span class="section-tag">📅 Daily Estimator</span>
+        <h1>
+          Calculate Your <span class="accent-text">Daily Energy</span> Usage
+        </h1>
+        <p>
+          Add your appliances, set hours used, and instantly see how much
+          electricity you consume and what it costs.
+        </p>
+      </div>
+    </section>
+
+    <!-- ESTIMATOR -->
+    <section class="section">
+      <div class="estimator-layout">
+        <!-- INPUT PANEL -->
+        <div class="estimator-input-panel">
+          <div class="card">
+            <h3 class="card-title">➕ Add Appliance</h3>
+
+            <div class="form-group">
+              <label>🔌 Appliance Type</label>
+              <select id="applianceSelect" class="form-control">
+                <option value="">-- Select Appliance --</option>
+                <option value="AC|1500">Air Conditioner (1500W)</option>
+                <option value="Fridge|150">Refrigerator (150W)</option>
+                <option value="TV|100">Television (100W)</option>
+                <option value="Fan|75">Standing Fan (75W)</option>
+                <option value="Iron|1000">Electric Iron (1000W)</option>
+                <option value="Microwave|1200">Microwave (1200W)</option>
+                <option value="Water Heater|3000">Water Heater (3000W)</option>
+                <option value="Washing Machine|500">
+                  Washing Machine (500W)
+                </option>
+                <option value="Laptop|65">Laptop (65W)</option>
+                <option value="Light Bulb|20">LED Bulb (20W)</option>
+                <option value="Phone Charger|10">Phone Charger (10W)</option>
+                <option value="Freezer|200">Deep Freezer (200W)</option>
+                <option value="custom|0">Custom Appliance</option>
+              </select>
+            </div>
+
+            <div id="customInputs" style="display: none">
+              <div class="form-group">
+                <label>📝 Custom Name</label>
+                <input
+                  type="text"
+                  id="customName"
+                  class="form-control"
+                  placeholder="Appliance name"
+                />
+              </div>
+              <div class="form-group">
+                <label>⚡ Wattage (W)</label>
+                <input
+                  type="number"
+                  id="customWatts"
+                  class="form-control"
+                  placeholder="e.g. 800"
+                />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>🔢 Quantity</label>
+                <input
+                  type="number"
+                  id="applianceQty"
+                  class="form-control"
+                  value="1"
+                  min="1"
+                  max="20"
+                />
+              </div>
+              <div class="form-group">
+                <label>⏱️ Hours/Day</label>
+                <input
+                  type="number"
+                  id="applianceHours"
+                  class="form-control"
+                  value="4"
+                  min="0.5"
+                  max="24"
+                  step="0.5"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>💰 Tariff Rate (₦/kWh)</label>
+              <input
+                type="number"
+                id="tariffRate"
+                class="form-control"
+                value="75"
+                min="1"
+              />
+            </div>
+
+            <button class="btn btn-primary btn-full" id="addApplianceBtn">
+              ➕ Add Appliance
+            </button>
+          </div>
+
+          <!-- FORMULA CARD -->
+          <div class="card formula-card">
+            <h3 class="card-title">📐 Formula Used</h3>
+            <div class="formula-display">
+              <div class="formula-line">
+                kWh = <span>(W × H × Q) ÷ 1000</span>
+              </div>
+              <div class="formula-keys">
+                <span>W = Watts</span>
+                <span>H = Hours/day</span>
+                <span>Q = Quantity</span>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-full btn-sm" id="loadDemoBtn">
+              📋 Load Demo Appliances
+            </button>
+            <button
+              class="btn btn-outline btn-full btn-sm"
+              id="clearAllBtn"
+              style="
+                margin-top: 8px;
+                border-color: var(--danger);
+                color: var(--danger);
+              "
+            >
+              🗑️ Clear All
+            </button>
+          </div>
+        </div>
+
+        <!-- RESULTS PANEL -->
+        <div class="estimator-results-panel">
+          <!-- APPLIANCE LIST -->
+          <div class="card">
+            <div class="table-header">
+              <h3 class="card-title">🔌 My Appliances</h3>
+              <span class="item-count" id="itemCount">0 items</span>
+            </div>
+            <div id="applianceList" class="appliance-list">
+              <div class="empty-state">
+                <div class="empty-icon">🔌</div>
+                <p>
+                  No appliances added yet.<br />Add your first appliance to get
+                  started!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- COUNTERS -->
+          <div class="counters-grid">
+            <div class="counter-card daily">
+              <div class="counter-label">⚡ Daily Usage</div>
+              <div class="counter-value" id="dailyKwh">0.00</div>
+              <div class="counter-unit">kWh/day</div>
+              <div class="counter-cost" id="dailyCost">≈ ₦0.00</div>
+            </div>
+            <div class="counter-card weekly">
+              <div class="counter-label">📅 Weekly Usage</div>
+              <div class="counter-value" id="weeklyKwh">0.00</div>
+              <div class="counter-unit">kWh/week</div>
+              <div class="counter-cost" id="weeklyCost">≈ ₦0.00</div>
+            </div>
+            <div class="counter-card monthly">
+              <div class="counter-label">🗓️ Monthly Usage</div>
+              <div class="counter-value" id="monthlyKwh">0.00</div>
+              <div class="counter-unit">kWh/month</div>
+              <div class="counter-cost" id="monthlyCost">≈ ₦0.00</div>
+            </div>
+          </div>
+
+          <!-- USAGE CHART -->
+          <div class="card" id="usageChartCard" style="display: none">
+            <h3 class="card-title">📊 Usage Distribution</h3>
+            <div class="chart-container-sm">
+              <canvas id="usagePieChart"></canvas>
+            </div>
+          </div>
+
+          <!-- TIPS -->
+          <div class="card tips-card" id="tipsCard" style="display: none">
+            <h3 class="card-title">💡 Energy Saving Tips</h3>
+            <div id="tipsList" class="tips-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">⚡ Smart<span>Meter</span>NG</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="usage.html">Daily Usage</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+        <p class="footer-copy">
+          Built with ⚡ for Nigerian electricity consumers
+        </p>
+        <p class="footer-dev">
+          Developed by <strong>SmartMeterNG Team</strong> · Hackathon Prototype
+          2025
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

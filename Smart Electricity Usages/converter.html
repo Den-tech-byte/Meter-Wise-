@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartMeter NG - Unit Converter</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a href="index.html" class="nav-logo">
+        <span class="bolt">⚡</span>
+        Smart<span>Meter</span>NG
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="usage.html">Daily Usage</a>
+        <a href="dashboard.html" class="btn-nav">Dashboard</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">🏠 Home</a>
+      <a href="services.html">⚙️ Services</a>
+      <a href="usage.html">📊 Daily Usage</a>
+      <a href="dashboard.html">📈 Dashboard</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="page-hero-content">
+        <span class="section-tag">⚙️ Unit Converter</span>
+        <h1>Electrical <span class="accent-text">Unit</span> Converter</h1>
+        <p>
+          Convert between Watts, Kilowatts, Horsepower, and other power units
+          instantly.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONVERTER SECTION -->
+    <section class="section">
+      <div class="converter-container">
+        <div class="converters-grid">
+          <!-- WATTS TO HORSEPOWER -->
+          <div class="converter-card">
+            <div class="converter-header">
+              <h3>⚡ Watts ↔ Horsepower</h3>
+              <p class="converter-info">1 HP = 746 Watts</p>
+            </div>
+            <div class="converter-body">
+              <div class="converter-group">
+                <label>Watts (W)</label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    id="wattInput"
+                    class="form-control converter-input"
+                    placeholder="Enter watts"
+                    value="746"
+                  />
+                  <span class="unit-label">W</span>
+                </div>
+              </div>
+
+              <div class="converter-arrow">⇅</div>
+
+              <div class="converter-group">
+                <label>Horsepower (HP)</label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    id="hpOutput"
+                    class="form-control converter-input"
+                    placeholder="Horsepower"
+                    readonly
+                  />
+                  <span class="unit-label">HP</span>
+                </div>
+              </div>
+
+              <div class="converter-formula">
+                <strong>Formula:</strong> HP = W ÷ 746
+              </div>
+            </div>
+          </div>
+
+          <!-- KILOWATTS TO WATTS -->
+          <div class="converter-card">
+            <div class="converter-header">
+              <h3>⚡ Kilowatts ↔ Watts</h3>
+              <p class="converter-info">1 kW = 1000 Watts</p>
+            </div>
+            <div class="converter-body">
+              <div class="converter-group">
+                <label>Kilowatts (kW)</label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    id="kwInput"
+                    class="form-control converter-input"
+                    placeholder="Enter kilowatts"
+                    value="1"
+                  />
+                  <span class="unit-label">kW</span>
+                </div>
+              </div>
+
+              <div class="converter-arrow">⇅</div>
+
+              <div class="converter-group">
+                <label>Watts (W)</label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    id="wOutput"
+                    class="form-control converter-input"
+                    placeholder="Watts"
+                    readonly
+                  />
+                  <span class="unit-label">W</span>
+                </div>
+              </div>
+
+              <div class="converter-formula">
+                <strong>Formula:</strong> W = kW × 1000
+              </div>
+            </div>
+          </div>
+
+          <!-- POWER TO CURRENT -->
+          <div class="converter-card">
+            <div class="converter-header">
+              <h3>🔋 Power to Current (Amps)</h3>
+              <p class="converter-info">@ 230V (Nigerian Standard)</p>
+            </div>
+            <div class="converter-body">
+              <div class="converter-group">
+                <label>Power (W)</label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    id="powerInput"
+                    class="form-control converter-input"
+                    placeholder="Enter watts"
+                    value="1500"
+                  />
+                  <span class="unit-label">W</span>
+                </div>
+              </div>
+
+              <div class="converter-arrow">⇅</div>
+
+              <div class="converter-group">
+                <label>Current (A)</label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    id="currentOutput"
+                    class="form-control converter-input"
+                    placeholder="Amperes"
+                    readonly
+                  />
+                  <span class="unit-label">A</span>
+                </div>
+              </div>
+
+              <div class="converter-formula">
+                <strong>Formula:</strong> I = P ÷ V (P=Power, V=230V)
+              </div>
+            </div>
+          </div>
+
+          <!-- CURRENT TO POWER -->
+          <div class="converter-card">
+            <div class="converter-header">
+              <h3>⚡ Current to Power</h3>
+              <p class="converter-info">@ 230V (Nigerian Standard)</p>
+            </div>
+            <div class="converter-body">
+              <div class="converter-group">
+                <label>Current (A)</label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    id="ampInput"
+                    class="form-control converter-input"
+                    placeholder="Enter amperes"
+                    value="6.5"
+                  />
+                  <span class="unit-label">A</span>
+                </div>
+              </div>
+
+              <div class="converter-arrow">⇅</div>
+
+              <div class="converter-group">
+                <label>Power (W)</label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    id="pwOutput"
+                    class="form-control converter-input"
+                    placeholder="Watts"
+                    readonly
+                  />
+                  <span class="unit-label">W</span>
+                </div>
+              </div>
+
+              <div class="converter-formula">
+                <strong>Formula:</strong> P = V × I (V=230V)
+              </div>
+            </div>
+          </div>
+
+          <!-- WATTS TO BTU/HR -->
+          <div class="converter-card">
+            <div class="converter-header">
+              <h3>🌡️ Watts to BTU/Hour</h3>
+              <p class="converter-info">1 W = 3.412 BTU/hr</p>
+            </div>
+            <div class="converter-body">
+              <div class="converter-group">
+                <label>Watts (W)</label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    id="btuWInput"
+                    class="form-control converter-input"
+                    placeholder="Enter watts"
+                    value="1000"
+                  />
+                  <span class="unit-label">W</span>
+                </div>
+              </div>
+
+              <div class="converter-arrow">⇅</div>
+
+              <div class="converter-group">
+                <label>BTU/Hour</label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    id="btuOutput"
+                    class="form-control converter-input"
+                    placeholder="BTU/hr"
+                    readonly
+                  />
+                  <span class="unit-label">BTU/hr</span>
+                </div>
+              </div>
+
+              <div class="converter-formula">
+                <strong>Formula:</strong> BTU/hr = W × 3.412
+              </div>
+            </div>
+          </div>
+
+          <!-- kWh COST CALCULATOR -->
+          <div class="converter-card">
+            <div class="converter-header">
+              <h3>💰 Energy Cost Calculator</h3>
+              <p class="converter-info">Calculate monthly costs</p>
+            </div>
+            <div class="converter-body">
+              <div class="converter-group">
+                <label>Energy Used (kWh)</label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    id="kwhInput"
+                    class="form-control converter-input"
+                    placeholder="Enter kWh"
+                    value="100"
+                  />
+                  <span class="unit-label">kWh</span>
+                </div>
+              </div>
+
+              <div class="converter-group">
+                <label>Tariff Rate (₦/kWh)</label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    id="tariffInput"
+                    class="form-control converter-input"
+                    placeholder="Enter rate"
+                    value="75"
+                  />
+                  <span class="unit-label">₦</span>
+                </div>
+              </div>
+
+              <div class="converter-arrow">⟹</div>
+
+              <div class="converter-group">
+                <label>Total Cost</label>
+                <div class="input-group">
+                  <input
+                    type="text"
+                    id="costOutput"
+                    class="form-control converter-input"
+                    placeholder="Cost"
+                    readonly
+                  />
+                  <span class="unit-label">₦</span>
+                </div>
+              </div>
+
+              <div class="converter-formula">
+                <strong>Formula:</strong> Cost = kWh × Rate
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONVERSION REFERENCE -->
+      <div class="conversion-reference">
+        <h3>📋 Quick Conversion Reference</h3>
+        <div class="reference-grid">
+          <div class="ref-item">
+            <strong>1 Horsepower (HP)</strong>
+            <p>= 746 Watts<br />= 0.746 kW</p>
+          </div>
+          <div class="ref-item">
+            <strong>1 Kilowatt (kW)</strong>
+            <p>= 1000 Watts<br />= 1.34 HP</p>
+          </div>
+          <div class="ref-item">
+            <strong>1 Watt (W)</strong>
+            <p>= 0.00134 HP<br />= 0.001 kW</p>
+          </div>
+          <div class="ref-item">
+            <strong>1 Ampere @ 230V</strong>
+            <p>= 230 Watts<br />= 0.23 kW</p>
+          </div>
+          <div class="ref-item">
+            <strong>1 BTU/hr</strong>
+            <p>= 0.293 Watts<br />= 0.0294 W</p>
+          </div>
+          <div class="ref-item">
+            <strong>Nigerian Standard</strong>
+            <p>Voltage: 230V<br />Freq: 50Hz</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">⚡ Smart<span>Meter</span>NG</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="usage.html">Daily Usage</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+        <p class="footer-copy">
+          Built with ⚡ for Nigerian electricity consumers
+        </p>
+        <p class="footer-dev">
+          Developed by <strong>SmartMeterNG Team</strong> · Hackathon Prototype
+          2025
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      // ============= CONVERTER FUNCTIONS =============
+
+      // Watts ↔ Horsepower
+      document.getElementById("wattInput").addEventListener("input", (e) => {
+        const watts = parseFloat(e.target.value) || 0;
+        const hp = (watts / 746).toFixed(4);
+        document.getElementById("hpOutput").value = hp;
+      });
+
+      // Kilowatts ↔ Watts
+      document.getElementById("kwInput").addEventListener("input", (e) => {
+        const kw = parseFloat(e.target.value) || 0;
+        const watts = (kw * 1000).toFixed(2);
+        document.getElementById("wOutput").value = watts;
+      });
+
+      // Power to Current (@ 230V)
+      document.getElementById("powerInput").addEventListener("input", (e) => {
+        const power = parseFloat(e.target.value) || 0;
+        const current = (power / 230).toFixed(3);
+        document.getElementById("currentOutput").value = current;
+      });
+
+      // Current to Power (@ 230V)
+      document.getElementById("ampInput").addEventListener("input", (e) => {
+        const amp = parseFloat(e.target.value) || 0;
+        const power = (amp * 230).toFixed(2);
+        document.getElementById("pwOutput").value = power;
+      });
+
+      // Watts to BTU/hr
+      document.getElementById("btuWInput").addEventListener("input", (e) => {
+        const watts = parseFloat(e.target.value) || 0;
+        const btu = (watts * 3.412).toFixed(2);
+        document.getElementById("btuOutput").value = btu;
+      });
+
+      // kWh Cost Calculator
+      document
+        .getElementById("kwhInput")
+        .addEventListener("input", calculateCost);
+      document
+        .getElementById("tariffInput")
+        .addEventListener("input", calculateCost);
+
+      function calculateCost() {
+        const kwh = parseFloat(document.getElementById("kwhInput").value) || 0;
+        const tariff =
+          parseFloat(document.getElementById("tariffInput").value) || 0;
+        const cost = kwh * tariff;
+        document.getElementById("costOutput").value =
+          "₦" + cost.toLocaleString("en-NG", { minimumFractionDigits: 2 });
+      }
+
+      // Initialize calculations
+      document.getElementById("wattInput").dispatchEvent(new Event("input"));
+      document.getElementById("kwInput").dispatchEvent(new Event("input"));
+      document.getElementById("powerInput").dispatchEvent(new Event("input"));
+      document.getElementById("ampInput").dispatchEvent(new Event("input"));
+      document.getElementById("btuWInput").dispatchEvent(new Event("input"));
+      calculateCost();
+
+      // Mobile menu toggle
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (hamburger) {
+        hamburger.addEventListener("click", () => {
+          mobileMenu.classList.toggle("open");
+        });
+      }
+    </script>
+  </body>
+</html>

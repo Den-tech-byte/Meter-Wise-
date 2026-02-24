@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartMeter NG - FAQ & Support</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a href="index.html" class="nav-logo">
+        <span class="bolt">⚡</span>
+        Smart<span>Meter</span>NG
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="usage.html">Daily Usage</a>
+        <a href="dashboard.html" class="btn-nav">Dashboard</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">🏠 Home</a>
+      <a href="services.html">⚙️ Services</a>
+      <a href="usage.html">📊 Daily Usage</a>
+      <a href="dashboard.html">📈 Dashboard</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="page-hero-content">
+        <span class="section-tag">📞 Help & Support</span>
+        <h1>Frequently Asked <span class="accent-text">Questions</span></h1>
+        <p>
+          Find answers to common questions about SmartMeterNG and prepaid meters
+        </p>
+      </div>
+    </section>
+
+    <!-- SEARCH BAR -->
+    <section class="section">
+      <div class="faq-search">
+        <input
+          type="text"
+          id="faqSearch"
+          class="form-control"
+          placeholder="🔍 Search FAQs..."
+        />
+      </div>
+    </section>
+
+    <!-- FAQ CATEGORIES -->
+    <section class="section faq-section">
+      <!-- GETTING STARTED -->
+      <div class="faq-category">
+        <h2 class="category-title">🚀 Getting Started</h2>
+        <div class="accordion-container">
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>What is SmartMeterNG?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                SmartMeterNG is a free tool designed for Nigerian prepaid
+                electricity meter users. It helps you track your electricity
+                consumption, calculate costs, and optimize your usage to save
+                money.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>Do I need to create an account?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                No, SmartMeterNG works without an account. You can use all
+                features as a demo user immediately. Creating an account lets
+                you save your preferences and data.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>Is my data secure and private?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                Yes. All data is stored locally in your browser using
+                localStorage. We don't send your personal information to any
+                server. Your privacy is our priority.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>Does the app work offline?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                Yes! SmartMeterNG is a Progressive Web App (PWA) and works
+                completely offline. You can install it on your phone and use it
+                anywhere without internet.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USAGE CALCULATION -->
+      <div class="faq-category">
+        <h2 class="category-title">⚡ Usage Calculation</h2>
+        <div class="accordion-container">
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>How does the calculator work?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                SmartMeterNG uses the standard electricity formula:
+                <strong>kWh = (Watts × Hours) ÷ 1000</strong>. Enter your
+                appliance wattage and daily usage hours, and it calculates your
+                energy consumption and estimated cost.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>How do I find the wattage of my appliances?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                Check the appliance manual, label, or the back/bottom of the
+                device. You can also use the
+                <strong>Appliance Database</strong> feature to look up common
+                appliances. If unsure, search for "[Appliance Name] wattage"
+                online.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>Why are my calculations different from my meter?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                SmartMeterNG calculates theoretical wattage. Real usage may
+                differ due to:<br />
+                • Inefficiency losses during transmission<br />
+                • Meter initialization fees<br />
+                • Actual appliance usage patterns<br />
+                • Device efficiency variations
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>What does kWh mean?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                <strong>kWh</strong> stands for kilowatt-hour. It's the standard
+                unit for measuring electricity consumption. 1 kWh = 1 unit on
+                your prepaid meter. Nigerian prepaid meters measure and charge
+                per kWh.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TARIFF & BILLING -->
+      <div class="faq-category">
+        <h2 class="category-title">💰 Tariff & Billing</h2>
+        <div class="accordion-container">
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>What are NERC tariff bands?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                Nigeria's electricity regulator (NERC) sets tariff bands based
+                on estimated supply hours. Bands range from A (20+ hrs/day,
+                ₦209/kWh) to E (&lt;8 hrs/day, ₦40/kWh). Your band depends on
+                your distribution company and location.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>How do I know my tariff band?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                Check your most recent electricity bill. The tariff band is
+                usually listed as "A", "B", "C", "D", or "E". You can also
+                contact your distribution company (IBEDC, PHCN, EKEDC, etc.).
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>Can I change my tariff band?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                Tariff bands are assigned by your DisCo based on your location
+                and estimated usage. However, you can contact your distribution
+                company to request a review if your circumstances change
+                significantly.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>What about additional charges?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                SmartMeterNG calculates the base tariff only. Additional charges
+                may include:<br />
+                • Fixed monthly charges<br />
+                • VAT (Value Added Tax)<br />
+                • Meter rental fees<br />
+                • Service charge<br />
+                Check your bill for exact amounts.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURES & TOOLS -->
+      <div class="faq-category">
+        <h2 class="category-title">🛠️ Features & Tools</h2>
+        <div class="accordion-container">
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>What is the Recharge Predictor?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                The Recharge Predictor estimates how many days your remaining
+                prepaid balance will last based on your current usage patterns.
+                It helps you plan recharges in advance.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>How do I export my usage data?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                On the Dashboard, click the
+                <strong>"Export Report"</strong> button to download your usage
+                data as CSV or PDF. This is useful for record-keeping and
+                budgeting.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>What's the Appliance Database for?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                The Appliance Database contains accurate power ratings for
+                common Nigerian household appliances. Use it to look up
+                appliance wattages and add them to your calculations quickly.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>How does the Usage Scheduler work?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                The Usage Scheduler lets you plan when to run high-power
+                appliances to optimize costs and avoid peak hours. It shows you
+                the estimated savings for different schedules.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TROUBLESHOOTING -->
+      <div class="faq-category">
+        <h2 class="category-title">🔧 Troubleshooting</h2>
+        <div class="accordion-container">
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>My data disappeared. What happened?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                Data is stored locally in your browser. It may be cleared if
+                you:<br />
+                • Clear your browser cache/history<br />
+                • Use private/incognito mode<br />
+                • Uninstall the app<br />
+                Tip: Export your data regularly as backup!
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>The calculator seems wrong. Why?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                Double-check:<br />
+                • Correct appliance wattage (check the label)<br />
+                • Accurate daily usage hours<br />
+                • Correct tariff band in settings<br />
+                If still incorrect, clear cache and reload the page.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>The app won't load. What should I do?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                Try these steps:<br />
+                • Refresh the page (Ctrl+R or Cmd+R)<br />
+                • Clear browser cache and cookies<br />
+                • Try a different browser<br />
+                • Check your internet connection<br />
+                If problems persist, contact support@smartmeterng.com
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>How do I switch between dark and light mode?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="display: none">
+              <p>
+                Go to <strong>Settings → Appearance → Dark Mode</strong>. Toggle
+                to switch themes. Your preference is saved automatically across
+                all pages.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT SUPPORT -->
+      <div class="faq-category">
+        <h2 class="category-title">📧 Still Need Help?</h2>
+        <div class="support-cards">
+          <div class="support-card">
+            <h3>✉️ Email Support</h3>
+            <p>support@smartmeterng.com</p>
+            <p class="support-desc">Response within 24 hours</p>
+          </div>
+          <div class="support-card">
+            <h3>💬 Chat with us</h3>
+            <p>Live chat available 9 AM - 5 PM (WAT)</p>
+            <p class="support-desc">Click the chat button in the corner</p>
+          </div>
+          <div class="support-card">
+            <h3>📱 Social Media</h3>
+            <p>@SmartMeterNG on Twitter</p>
+            <p class="support-desc">Follow for updates and tips</p>
+          </div>
+          <div class="support-card">
+            <h3>🐛 Report a Bug</h3>
+            <p>GitHub Issues</p>
+            <p class="support-desc">
+              <a href="https://github.com/smartmeterng/issues" target="_blank"
+                >Report here →</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">⚡ Smart<span>Meter</span>NG</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="usage.html">Daily Usage</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+        <p class="footer-copy">
+          Built with ⚡ for Nigerian electricity consumers
+        </p>
+        <p class="footer-dev">
+          Developed by <strong>SmartMeterNG Team</strong> · Hackathon Prototype
+          2025
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      // ============= FAQ ACCORDION FUNCTIONALITY =============
+      document.querySelectorAll(".accordion-header").forEach((header) => {
+        header.addEventListener("click", function () {
+          const body = this.nextElementSibling;
+          const icon = this.querySelector(".accordion-icon");
+          const isOpen = body.style.display !== "none";
+
+          // Close all other accordions in the same category
+          this.parentElement.parentElement
+            .querySelectorAll(".accordion-body")
+            .forEach((item) => {
+              item.style.display = "none";
+            });
+          this.parentElement.parentElement
+            .querySelectorAll(".accordion-icon")
+            .forEach((i) => {
+              i.textContent = "+";
+            });
+
+          // Toggle current accordion
+          if (!isOpen) {
+            body.style.display = "block";
+            icon.textContent = "−";
+          }
+        });
+      });
+
+      // ============= FAQ SEARCH FUNCTIONALITY =============
+      const searchInput = document.getElementById("faqSearch");
+      const categories = document.querySelectorAll(".faq-category");
+
+      searchInput.addEventListener("input", (e) => {
+        const query = e.target.value.toLowerCase();
+
+        categories.forEach((category) => {
+          let hasMatch = false;
+          const items = category.querySelectorAll(".accordion-item");
+
+          items.forEach((item) => {
+            const header = item.querySelector(
+              ".accordion-header span:first-child",
+            );
+            const body = item.querySelector(".accordion-body p");
+            const text = (
+              header.textContent +
+              " " +
+              body.textContent
+            ).toLowerCase();
+
+            if (text.includes(query)) {
+              item.style.display = "block";
+              hasMatch = true;
+            } else {
+              item.style.display = "none";
+            }
+          });
+
+          category.style.display = hasMatch ? "block" : "none";
+        });
+      });
+
+      // Mobile menu
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (hamburger) {
+        hamburger.addEventListener("click", () => {
+          mobileMenu.classList.toggle("open");
+        });
+      }
+    </script>
+  </body>
+</html>

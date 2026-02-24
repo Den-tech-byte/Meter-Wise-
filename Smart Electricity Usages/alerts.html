@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartMeter NG - Alert History</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a href="index.html" class="nav-logo">
+        <span class="bolt">⚡</span>
+        Smart<span>Meter</span>NG
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="usage.html">Daily Usage</a>
+        <a href="dashboard.html" class="btn-nav">Dashboard</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">🏠 Home</a>
+      <a href="services.html">⚙️ Services</a>
+      <a href="usage.html">📊 Daily Usage</a>
+      <a href="dashboard.html">📈 Dashboard</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="page-hero-content">
+        <span class="section-tag">🔔 History</span>
+        <h1>Alert <span class="accent-text">History</span></h1>
+        <p>View all notifications and alerts sent to you</p>
+      </div>
+    </section>
+
+    <!-- FILTER & CONTROLS -->
+    <section class="section" style="max-width: 900px; margin: 0 auto">
+      <div
+        style="display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap"
+      >
+        <button class="appliance-filter-btn active" data-filter="all">
+          All Alerts
+        </button>
+        <button class="appliance-filter-btn" data-filter="high-usage">
+          ⚠️ High Usage
+        </button>
+        <button class="appliance-filter-btn" data-filter="low-units">
+          🔋 Low Units
+        </button>
+        <button class="appliance-filter-btn" data-filter="budget">
+          💰 Budget
+        </button>
+        <button class="appliance-filter-btn" data-filter="recharge">
+          🔄 Recharge
+        </button>
+      </div>
+
+      <div
+        id="alertsContainer"
+        style="display: flex; flex-direction: column; gap: 16px"
+      >
+        <!-- Alerts will be loaded here -->
+      </div>
+
+      <div
+        id="emptyState"
+        style="text-align: center; padding: 40px; color: var(--text-secondary)"
+      >
+        <p style="font-size: 1.2rem; margin: 0">📭 No alerts yet</p>
+        <p>Your alerts will appear here as they are triggered</p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">⚡ Smart<span>Meter</span>NG</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="usage.html">Daily Usage</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+        <p class="footer-copy">
+          Built with ⚡ for Nigerian electricity consumers
+        </p>
+        <p class="footer-dev">
+          Developed by <strong>SmartMeterNG Team</strong> · Hackathon Prototype
+          2025
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      // ============= ALERT HISTORY =============
+      const alertsData = [
+        {
+          id: 1,
+          type: "high-usage",
+          icon: "⚠️",
+          title: "High Usage Alert",
+          message: "Your AC consumed 60% of today's units",
+          timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
+          severity: "warning",
+        },
+        {
+          id: 2,
+          type: "low-units",
+          icon: "🔋",
+          title: "Low Units Warning",
+          message: "Your remaining balance is below 50 kWh",
+          timestamp: new Date(Date.now() - 5 * 60 * 60 * 1000), // 5 hours ago
+          severity: "danger",
+        },
+        {
+          id: 3,
+          type: "recharge",
+          icon: "🔄",
+          title: "Recharge Reminder",
+          message: "Estimated 8 days until your balance depletes",
+          timestamp: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), // 1 day ago
+          severity: "info",
+        },
+        {
+          id: 4,
+          type: "budget",
+          icon: "💰",
+          title: "Budget Exceeded",
+          message: "You've used 90% of your monthly budget (₦4,500/₦5,000)",
+          timestamp: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000), // 2 days ago
+          severity: "warning",
+        },
+        {
+          id: 5,
+          type: "high-usage",
+          icon: "⚠️",
+          title: "High Usage Alert",
+          message: "Water heater usage increased by 40% compared to yesterday",
+          timestamp: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 days ago
+          severity: "warning",
+        },
+      ];
+
+      const container = document.getElementById("alertsContainer");
+      const emptyState = document.getElementById("emptyState");
+      const filterBtns = document.querySelectorAll("[data-filter]");
+      let selectedFilter = "all";
+
+      function formatTime(date) {
+        const now = new Date();
+        const diff = now - date;
+        const minutes = Math.floor(diff / (1000 * 60));
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+        if (minutes < 1) return "Just now";
+        if (minutes < 60) return `${minutes}m ago`;
+        if (hours < 24) return `${hours}h ago`;
+        if (days < 7) return `${days}d ago`;
+        return date.toLocaleDateString();
+      }
+
+      function renderAlerts(data) {
+        if (data.length === 0) {
+          container.style.display = "none";
+          emptyState.style.display = "block";
+          return;
+        }
+
+        container.style.display = "flex";
+        emptyState.style.display = "none";
+
+        container.innerHTML = data
+          .map(
+            (alert) => `
+          <div style="
+            background: var(--bg-card);
+            border-left: 4px solid ${
+              alert.severity === "danger"
+                ? "var(--danger)"
+                : alert.severity === "warning"
+                  ? "var(--warning)"
+                  : "var(--accent)"
+            };
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+          ">
+            <span style="font-size: 1.8rem">${alert.icon}</span>
+            <div style="flex: 1">
+              <div style="color: var(--text-primary); font-weight: 700; margin-bottom: 4px">${alert.title}</div>
+              <div style="color: var(--text-secondary); margin-bottom: 8px">${alert.message}</div>
+              <div style="color: var(--text-muted); font-size: 0.85rem">${formatTime(alert.timestamp)}</div>
+            </div>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      function filterAlerts() {
+        let filtered = alertsData;
+
+        if (selectedFilter !== "all") {
+          filtered = filtered.filter((alert) => alert.type === selectedFilter);
+        }
+
+        renderAlerts(filtered);
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedFilter = btn.dataset.filter;
+          filterAlerts();
+        });
+      });
+
+      // Initial render
+      renderAlerts(alertsData);
+
+      // Mobile menu
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (hamburger) {
+        hamburger.addEventListener("click", () => {
+          mobileMenu.classList.toggle("open");
+        });
+      }
+    </script>
+  </body>
+</html>

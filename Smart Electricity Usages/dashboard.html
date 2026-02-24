@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartMeter NG - Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body class="dashboard-body">
+    <!-- NOTIFICATION -->
+    <div class="notification" id="notification">
+      <span class="notif-icon">⚠️</span>
+      <div class="notif-content">
+        <strong>High Usage Alert!</strong>
+        <p>Your AC has consumed 60% of today's units.</p>
+      </div>
+      <button class="notif-close" id="notifClose">✕</button>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span>⚡</span> SmartMeter<span class="accent-text">NG</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item active">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="services.html" class="nav-item">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">Services</span>
+        </a>
+        <a href="usage.html" class="nav-item">
+          <span class="nav-icon">📅</span>
+          <span class="nav-label">Daily Usage</span>
+        </a>
+        <a href="settings.html" class="nav-item">
+          <span class="nav-icon">🔧</span>
+          <span class="nav-label">Settings</span>
+        </a>
+        <div class="sidebar-divider"></div>
+        <a href="index.html" class="nav-item nav-logout">
+          <span class="nav-icon">🚪</span>
+          <span class="nav-label">Logout</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-mini">
+          <div class="user-avatar">👤</div>
+          <div>
+            <div class="user-name">Demo User</div>
+            <div class="user-role">Meter: #NG-04521</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content" id="mainContent">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+        <div class="topbar-left">
+          <h1 class="page-title">Dashboard</h1>
+          <span class="breadcrumb">Home / Dashboard</span>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-time" id="liveTime">--:--:--</div>
+          <button class="notif-btn" id="notifTrigger">
+            🔔 <span class="notif-badge">2</span>
+          </button>
+          <div class="topbar-avatar">👤</div>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+        <!-- WELCOME + METER INPUT -->
+        <div class="welcome-section">
+          <div class="welcome-text">
+            <h2>Welcome back, <span class="accent-text">Demo User</span> 👋</h2>
+            <p>Here's your electricity usage overview for today.</p>
+          </div>
+          <div class="meter-input-row">
+            <input
+              type="text"
+              id="meterIdInput"
+              class="meter-input"
+              placeholder="🔢 Enter Meter ID (e.g. NG-04521)"
+              value="NG-04521"
+            />
+            <button class="btn btn-primary btn-sm" id="analyzeBtn">
+              <span id="analyzeBtnText">⚡ Analyze Usage</span>
+            </button>
+            <button
+              class="btn btn-outline btn-sm"
+              id="exportBtn"
+              title="Export data as CSV"
+            >
+              📥 Export
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI CARDS -->
+        <div class="kpi-grid" id="kpiGrid">
+          <div class="kpi-card">
+            <div class="kpi-icon">⚡</div>
+            <div class="kpi-data">
+              <div class="kpi-value" id="kpiUnits">0</div>
+              <div class="kpi-label">Units Remaining (kWh)</div>
+            </div>
+            <div class="kpi-trend neutral">--</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">📅</div>
+            <div class="kpi-data">
+              <div class="kpi-value" id="kpiDays">0</div>
+              <div class="kpi-label">Days Until Recharge</div>
+            </div>
+            <div class="kpi-trend neutral">--</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">💰</div>
+            <div class="kpi-data">
+              <div class="kpi-value" id="kpiCost">₦0</div>
+              <div class="kpi-label">Estimated Monthly Cost</div>
+            </div>
+            <div class="kpi-trend neutral">--</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">🔥</div>
+            <div class="kpi-data">
+              <div class="kpi-value" id="kpiToday">0</div>
+              <div class="kpi-label">Today's Usage (kWh)</div>
+            </div>
+            <div class="kpi-trend neutral">--</div>
+          </div>
+        </div>
+
+        <!-- LOADING -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none">
+          <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <div class="loading-text">⚡ Analyzing meter data...</div>
+          </div>
+        </div>
+
+        <!-- CHARTS ROW -->
+        <div class="charts-row">
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3>📊 Daily Consumption (kWh)</h3>
+              <span class="chart-badge">Last 7 Days</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="barChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card chart-sm">
+            <div class="chart-header">
+              <h3>🥧 Energy Distribution</h3>
+              <span class="chart-badge">By Appliance</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="pieChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- APPLIANCE TABLE + INSIGHT -->
+        <div class="bottom-row">
+          <div class="table-card">
+            <div class="table-header">
+              <h3>🔌 Appliance Energy Breakdown</h3>
+              <button class="btn btn-outline btn-sm" id="sortBtn">
+                ↕️ Sort by Usage
+              </button>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table" id="applianceTable">
+                <thead>
+                  <tr>
+                    <th>Appliance</th>
+                    <th>Watts</th>
+                    <th>Hrs/Day</th>
+                    <th>Daily kWh</th>
+                    <th>Monthly Cost</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="applianceBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="insight-column">
+            <div class="insight-card">
+              <div class="insight-header">
+                <span class="insight-icon">💡</span>
+                <h3>Usage Insights</h3>
+              </div>
+              <div class="insight-body" id="insightBody">
+                <p class="insight-main" id="insightMain">
+                  Analyzing your usage patterns...
+                </p>
+                <div class="insight-tips" id="insightTips"></div>
+              </div>
+            </div>
+
+            <div class="recharge-card">
+              <h3>🔋 Recharge Predictor</h3>
+              <div class="recharge-bar-wrap">
+                <div class="recharge-bar">
+                  <div class="recharge-fill" id="rechargeFill"></div>
+                </div>
+                <span id="rechargePercent">0%</span>
+              </div>
+              <p id="rechargeText">Calculating...</p>
+              <button
+                class="btn btn-primary btn-full btn-sm"
+                style="margin-top: 12px"
+                onclick="window.location = 'usage.html'"
+              >
+                📅 Estimate Daily Usage
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- end dashboard-content -->
+    </div>
+    <!-- end main-content -->
+
+    <script src="script.js"></script>
+  </body>
+</html>

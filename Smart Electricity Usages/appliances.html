@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartMeter NG - Appliance Database</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a href="index.html" class="nav-logo">
+        <span class="bolt">⚡</span>
+        Smart<span>Meter</span>NG
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="usage.html">Daily Usage</a>
+        <a href="dashboard.html" class="btn-nav">Dashboard</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">🏠 Home</a>
+      <a href="services.html">⚙️ Services</a>
+      <a href="usage.html">📊 Daily Usage</a>
+      <a href="dashboard.html">📈 Dashboard</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="page-hero-content">
+        <span class="section-tag">💾 Reference</span>
+        <h1>Appliance <span class="accent-text">Power Database</span></h1>
+        <p>Find accurate power ratings for your household appliances</p>
+      </div>
+    </section>
+
+    <!-- SEARCH & FILTERS -->
+    <section class="section">
+      <div style="max-width: 800px; margin: 0 auto 40px">
+        <input
+          type="text"
+          id="applianceSearch"
+          class="form-control"
+          placeholder="🔍 Search appliances (e.g., AC, refrigerator, microwave)..."
+        />
+      </div>
+
+      <div class="appliance-filters">
+        <button class="appliance-filter-btn active" data-category="all">
+          All
+        </button>
+        <button class="appliance-filter-btn" data-category="cooling">
+          ❄️ Cooling
+        </button>
+        <button class="appliance-filter-btn" data-category="cooking">
+          🔥 Cooking
+        </button>
+        <button class="appliance-filter-btn" data-category="heating">
+          🌡️ Heating
+        </button>
+        <button class="appliance-filter-btn" data-category="lighting">
+          💡 Lighting
+        </button>
+        <button class="appliance-filter-btn" data-category="leisure">
+          📺 Leisure
+        </button>
+        <button class="appliance-filter-btn" data-category="cleaning">
+          🧹 Cleaning
+        </button>
+      </div>
+
+      <div id="appliancesContainer" class="appliance-grid">
+        <!-- Appliances will be loaded here by JS -->
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">⚡ Smart<span>Meter</span>NG</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="usage.html">Daily Usage</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+        <p class="footer-copy">
+          Built with ⚡ for Nigerian electricity consumers
+        </p>
+        <p class="footer-dev">
+          Developed by <strong>SmartMeterNG Team</strong> · Hackathon Prototype
+          2025
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      // ============= APPLIANCE DATABASE =============
+      const appliancesDatabase = [
+        // Cooling
+        {
+          name: "Air Conditioner (1.5 HP)",
+          watts: 1500,
+          category: "cooling",
+          current: 6.52,
+        },
+        {
+          name: "Air Conditioner (2 HP)",
+          watts: 1850,
+          category: "cooling",
+          current: 8.04,
+        },
+        {
+          name: "Air Conditioner (3 HP)",
+          watts: 2800,
+          category: "cooling",
+          current: 12.17,
+        },
+        { name: "Ceiling Fan", watts: 75, category: "cooling", current: 0.33 },
+        {
+          name: "Table/Pedestal Fan",
+          watts: 60,
+          category: "cooling",
+          current: 0.26,
+        },
+        { name: "Standing Fan", watts: 75, category: "cooling", current: 0.33 },
+        {
+          name: "Refrigerator",
+          watts: 150,
+          category: "cooling",
+          current: 0.65,
+        },
+        {
+          name: "Deep Freezer",
+          watts: 250,
+          category: "cooling",
+          current: 1.09,
+        },
+
+        // Cooking
+        {
+          name: "Electric Cooker",
+          watts: 2000,
+          category: "cooking",
+          current: 8.7,
+        },
+        {
+          name: "Microwave Oven",
+          watts: 1200,
+          category: "cooking",
+          current: 5.22,
+        },
+        {
+          name: "Electric Kettle",
+          watts: 1500,
+          category: "cooking",
+          current: 6.52,
+        },
+        {
+          name: "Electric Stove (Single)",
+          watts: 1800,
+          category: "cooking",
+          current: 7.83,
+        },
+        { name: "Blender", watts: 500, category: "cooking", current: 2.17 },
+        { name: "Toaster", watts: 800, category: "cooking", current: 3.48 },
+        { name: "Rice Cooker", watts: 700, category: "cooking", current: 3.04 },
+
+        // Heating
+        {
+          name: "Water Heater (5L)",
+          watts: 2000,
+          category: "heating",
+          current: 8.7,
+        },
+        {
+          name: "Water Heater (10L)",
+          watts: 3000,
+          category: "heating",
+          current: 13.04,
+        },
+        {
+          name: "Electric Heater",
+          watts: 1500,
+          category: "heating",
+          current: 6.52,
+        },
+        {
+          name: "Electric Iron",
+          watts: 1000,
+          category: "heating",
+          current: 4.35,
+        },
+        { name: "Hair Dryer", watts: 1200, category: "heating", current: 5.22 },
+        {
+          name: "Shower Heater",
+          watts: 3000,
+          category: "heating",
+          current: 13.04,
+        },
+
+        // Lighting
+        {
+          name: "LED Bulb (10W)",
+          watts: 10,
+          category: "lighting",
+          current: 0.04,
+        },
+        {
+          name: "LED Bulb (15W)",
+          watts: 15,
+          category: "lighting",
+          current: 0.07,
+        },
+        {
+          name: "LED Bulb (20W)",
+          watts: 20,
+          category: "lighting",
+          current: 0.09,
+        },
+        {
+          name: "Fluorescent Bulb (18W)",
+          watts: 18,
+          category: "lighting",
+          current: 0.08,
+        },
+        {
+          name: "Incandescent Bulb (60W)",
+          watts: 60,
+          category: "lighting",
+          current: 0.26,
+        },
+        {
+          name: "Ceiling Light (LED)",
+          watts: 30,
+          category: "lighting",
+          current: 0.13,
+        },
+
+        // Leisure/Entertainment
+        {
+          name: "Television (32-inch LED)",
+          watts: 70,
+          category: "leisure",
+          current: 0.3,
+        },
+        {
+          name: "Television (55-inch LED)",
+          watts: 100,
+          category: "leisure",
+          current: 0.43,
+        },
+        {
+          name: "Desktop Computer",
+          watts: 300,
+          category: "leisure",
+          current: 1.3,
+        },
+        {
+          name: "Laptop (Charging)",
+          watts: 65,
+          category: "leisure",
+          current: 0.28,
+        },
+        {
+          name: "Phone Charger",
+          watts: 10,
+          category: "leisure",
+          current: 0.04,
+        },
+        { name: "Projector", watts: 200, category: "leisure", current: 0.87 },
+        {
+          name: "Sound System",
+          watts: 150,
+          category: "leisure",
+          current: 0.65,
+        },
+
+        // Cleaning
+        {
+          name: "Washing Machine",
+          watts: 500,
+          category: "cleaning",
+          current: 2.17,
+        },
+        {
+          name: "Washing Machine (Top Load)",
+          watts: 800,
+          category: "cleaning",
+          current: 3.48,
+        },
+        {
+          name: "Vacuum Cleaner",
+          watts: 1200,
+          category: "cleaning",
+          current: 5.22,
+        },
+        {
+          name: "Electric Mop",
+          watts: 400,
+          category: "cleaning",
+          current: 1.74,
+        },
+      ];
+
+      // DOM elements
+      const searchInput = document.getElementById("applianceSearch");
+      const filterBtns = document.querySelectorAll(".appliance-filter-btn");
+      const container = document.getElementById("appliancesContainer");
+      let selectedCategory = "all";
+
+      // Render appliances
+      function renderAppliances(data) {
+        container.innerHTML = data
+          .map(
+            (app) => `
+          <div class="appliance-card">
+            <div class="appliance-name">${app.name}</div>
+            <div class="appliance-specs">
+              <span>⚡ Power:</span>
+              <span class="appliance-wattage">${app.watts}W</span>
+            </div>
+            <div class="appliance-specs">
+              <span>🔌 Current:</span>
+              <span class="appliance-wattage">${app.current}A</span>
+            </div>
+            <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 12px" onclick="addToCalculator('${app.name}', ${app.watts})">
+              ➕ Use in Calculator
+            </button>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      // Filter appliances
+      function filterAppliances() {
+        let filtered = appliancesDatabase;
+
+        if (selectedCategory !== "all") {
+          filtered = filtered.filter(
+            (app) => app.category === selectedCategory,
+          );
+        }
+
+        const searchTerm = searchInput.value.toLowerCase();
+        if (searchTerm) {
+          filtered = filtered.filter((app) =>
+            app.name.toLowerCase().includes(searchTerm),
+          );
+        }
+
+        renderAppliances(filtered);
+      }
+
+      // Event listeners
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedCategory = btn.dataset.category;
+          filterAppliances();
+        });
+      });
+
+      searchInput.addEventListener("input", filterAppliances);
+
+      // Add to calculator
+      function addToCalculator(name, watts) {
+        alert(
+          `"${name}" (${watts}W) can be added to the Daily Usage calculator.\n\nGo to the Daily Usage page and select it from the appliance list!`,
+        );
+      }
+
+      // Initial render
+      renderAppliances(appliancesDatabase);
+
+      // Mobile menu
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (hamburger) {
+        hamburger.addEventListener("click", () => {
+          mobileMenu.classList.toggle("open");
+        });
+      }
+    </script>
+  </body>
+</html>
